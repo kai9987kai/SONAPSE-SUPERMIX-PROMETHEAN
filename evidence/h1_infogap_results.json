@@ -1,0 +1,732 @@
+{
+ "manifest": {
+  "experiment_id": "promfull_h1_infogap_70c225ea8b48",
+  "project_id": "PROMETHEAN-full",
+  "programme": "shared",
+  "repository_url": "local:PROMETHEAN-Antigravity-Prompt",
+  "protocol": "h1_infogap",
+  "architecture_identity": "promethean_numpy_mlp_split_view_regions",
+  "dataset_identity": "sklearn.load_digits(left/right half views)",
+  "training_config": {
+   "seeds": 5
+  },
+  "random_seed": null,
+  "runtime_tier": "pilot",
+  "hardware_info": {
+   "platform": "Windows-11-10.0.28120-SP0",
+   "python": "3.12.10"
+  },
+  "dependency_versions": {
+   "numpy": "2.4.3"
+  },
+  "status": "completed",
+  "evaluation_metrics": {
+   "B_left_only_test_acc": 0.8055555555555556,
+   "complementary_A_test_acc": 0.8572222222222223,
+   "complementary_Z_procrustes_gate": 0.5,
+   "complementary_Z_procrustes_test_acc": 0.8761111111111111,
+   "complementary_Z_procrustes_g1_test_acc": 0.5883333333333333,
+   "complementary_Z_procrustes_g05_test_acc": 0.8761111111111111,
+   "complementary_Z_random_orthogonal_gate": 0.0,
+   "complementary_Z_random_orthogonal_test_acc": 0.8055555555555556,
+   "complementary_Z_random_orthogonal_g1_test_acc": 0.08222222222222222,
+   "complementary_Z_random_orthogonal_g05_test_acc": 0.7061111111111111,
+   "complementary_Z_shuffled_anchors_gate": 0.0,
+   "complementary_Z_shuffled_anchors_test_acc": 0.8055555555555556,
+   "complementary_Z_shuffled_anchors_g1_test_acc": 0.11111111111111112,
+   "complementary_Z_shuffled_anchors_g05_test_acc": 0.7488888888888889,
+   "complementary_Z_lstsq_adapter_gate": 0.5,
+   "complementary_Z_lstsq_adapter_test_acc": 0.8772222222222222,
+   "complementary_Z_lstsq_adapter_g1_test_acc": 0.7172222222222222,
+   "complementary_Z_lstsq_adapter_g05_test_acc": 0.8772222222222222,
+   "complementary_T_none_full_test_acc": 0.8255555555555555,
+   "complementary_T_none_n100_test_acc": 0.7422222222222222,
+   "complementary_T_procrustes_full_test_acc": 0.9594444444444445,
+   "complementary_T_procrustes_n100_test_acc": 0.8783333333333333,
+   "complementary_T_random_orthogonal_full_test_acc": 0.96,
+   "complementary_T_random_orthogonal_n100_test_acc": 0.8827777777777778,
+   "complementary_T_raw_full_test_acc": 0.9622222222222222,
+   "complementary_T_raw_n100_test_acc": 0.9,
+   "redundant_A_test_acc": 0.8116666666666668,
+   "redundant_Z_procrustes_gate": 0.35,
+   "redundant_Z_procrustes_test_acc": 0.8088888888888889,
+   "redundant_Z_procrustes_g1_test_acc": 0.8033333333333333,
+   "redundant_Z_procrustes_g05_test_acc": 0.8072222222222223,
+   "redundant_Z_random_orthogonal_gate": 0.0,
+   "redundant_Z_random_orthogonal_test_acc": 0.8055555555555556,
+   "redundant_Z_random_orthogonal_g1_test_acc": 0.10222222222222221,
+   "redundant_Z_random_orthogonal_g05_test_acc": 0.5805555555555556,
+   "redundant_Z_shuffled_anchors_gate": 0.0,
+   "redundant_Z_shuffled_anchors_test_acc": 0.8055555555555556,
+   "redundant_Z_shuffled_anchors_g1_test_acc": 0.11777777777777776,
+   "redundant_Z_shuffled_anchors_g05_test_acc": 0.7633333333333333,
+   "redundant_Z_lstsq_adapter_gate": 0.4,
+   "redundant_Z_lstsq_adapter_test_acc": 0.8077777777777777,
+   "redundant_Z_lstsq_adapter_g1_test_acc": 0.8033333333333333,
+   "redundant_Z_lstsq_adapter_g05_test_acc": 0.8077777777777777,
+   "redundant_T_none_full_test_acc": 0.8255555555555555,
+   "redundant_T_none_n100_test_acc": 0.7422222222222222,
+   "redundant_T_procrustes_full_test_acc": 0.825,
+   "redundant_T_procrustes_n100_test_acc": 0.75,
+   "redundant_T_random_orthogonal_full_test_acc": 0.8233333333333333,
+   "redundant_T_random_orthogonal_n100_test_acc": 0.7488888888888889,
+   "DIFF_complementary_Z_procrustes_minus_random_orthogonal": 0.07055555555555552,
+   "DIFF_complementary_Z_procrustes_minus_shuffled_anchors": 0.07055555555555552,
+   "DIFF_complementary_Z_procrustes_minus_lstsq_adapter": -0.0011111111111111293,
+   "DIFF_complementary_T_full_procrustes_minus_random_orthogonal": -0.0005555555555555758,
+   "DIFF_complementary_T_full_procrustes_minus_none": 0.13388888888888892,
+   "DIFF_complementary_T_n100_procrustes_minus_random_orthogonal": -0.0044444444444444505,
+   "DIFF_complementary_T_n100_procrustes_minus_none": 0.1361111111111111,
+   "DIFF_redundant_Z_procrustes_minus_random_orthogonal": 0.0033333333333333214,
+   "DIFF_redundant_Z_procrustes_minus_shuffled_anchors": 0.0033333333333333214,
+   "DIFF_redundant_Z_procrustes_minus_lstsq_adapter": 0.0011111111111111072,
+   "DIFF_redundant_T_full_procrustes_minus_random_orthogonal": 0.0016666666666666607,
+   "DIFF_redundant_T_full_procrustes_minus_none": -0.0005555555555555536,
+   "DIFF_redundant_T_n100_procrustes_minus_random_orthogonal": 0.0011111111111111293,
+   "DIFF_redundant_T_n100_procrustes_minus_none": 0.007777777777777772
+  },
+  "statistical_results": {
+   "B_left_only_test_acc": {
+    "mean": 0.8055555555555556,
+    "std": 0.005555555555555536,
+    "ci95_halfwidth": 0.004869659150999525,
+    "n": 5
+   },
+   "complementary_A_test_acc": {
+    "mean": 0.8572222222222223,
+    "std": 0.012044157438154894,
+    "ci95_halfwidth": 0.010557169467262232,
+    "n": 5
+   },
+   "complementary_Z_procrustes_gate": {
+    "mean": 0.5,
+    "std": 0.0,
+    "ci95_halfwidth": 0.0,
+    "n": 5
+   },
+   "complementary_Z_procrustes_test_acc": {
+    "mean": 0.8761111111111111,
+    "std": 0.029697549468675772,
+    "ci95_halfwidth": 0.026031049835831738,
+    "n": 5
+   },
+   "complementary_Z_procrustes_g1_test_acc": {
+    "mean": 0.5883333333333333,
+    "std": 0.048567440701526535,
+    "ci95_halfwidth": 0.04257123876950693,
+    "n": 5
+   },
+   "complementary_Z_procrustes_g05_test_acc": {
+    "mean": 0.8761111111111111,
+    "std": 0.029697549468675772,
+    "ci95_halfwidth": 0.026031049835831738,
+    "n": 5
+   },
+   "complementary_Z_random_orthogonal_gate": {
+    "mean": 0.0,
+    "std": 0.0,
+    "ci95_halfwidth": 0.0,
+    "n": 5
+   },
+   "complementary_Z_random_orthogonal_test_acc": {
+    "mean": 0.8055555555555556,
+    "std": 0.005555555555555536,
+    "ci95_halfwidth": 0.004869659150999525,
+    "n": 5
+   },
+   "complementary_Z_random_orthogonal_g1_test_acc": {
+    "mean": 0.08222222222222222,
+    "std": 0.037039351779518406,
+    "ci95_halfwidth": 0.03246642330124013,
+    "n": 5
+   },
+   "complementary_Z_random_orthogonal_g05_test_acc": {
+    "mean": 0.7061111111111111,
+    "std": 0.052499265133010904,
+    "ci95_halfwidth": 0.04601763483762919,
+    "n": 5
+   },
+   "complementary_Z_shuffled_anchors_gate": {
+    "mean": 0.0,
+    "std": 0.0,
+    "ci95_halfwidth": 0.0,
+    "n": 5
+   },
+   "complementary_Z_shuffled_anchors_test_acc": {
+    "mean": 0.8055555555555556,
+    "std": 0.005555555555555536,
+    "ci95_halfwidth": 0.004869659150999525,
+    "n": 5
+   },
+   "complementary_Z_shuffled_anchors_g1_test_acc": {
+    "mean": 0.11111111111111112,
+    "std": 0.033850160019316504,
+    "ci95_halfwidth": 0.02967097347015542,
+    "n": 5
+   },
+   "complementary_Z_shuffled_anchors_g05_test_acc": {
+    "mean": 0.7488888888888889,
+    "std": 0.03857012212824396,
+    "ci95_halfwidth": 0.033808202671855164,
+    "n": 5
+   },
+   "complementary_Z_lstsq_adapter_gate": {
+    "mean": 0.5,
+    "std": 0.0,
+    "ci95_halfwidth": 0.0,
+    "n": 5
+   },
+   "complementary_Z_lstsq_adapter_test_acc": {
+    "mean": 0.8772222222222222,
+    "std": 0.013088021099321943,
+    "ci95_halfwidth": 0.011472156308661873,
+    "n": 5
+   },
+   "complementary_Z_lstsq_adapter_g1_test_acc": {
+    "mean": 0.7172222222222222,
+    "std": 0.0063343079172174105,
+    "ci95_halfwidth": 0.00555226569257879,
+    "n": 5
+   },
+   "complementary_Z_lstsq_adapter_g05_test_acc": {
+    "mean": 0.8772222222222222,
+    "std": 0.013088021099321943,
+    "ci95_halfwidth": 0.011472156308661873,
+    "n": 5
+   },
+   "complementary_T_none_full_test_acc": {
+    "mean": 0.8255555555555555,
+    "std": 0.01977887013213102,
+    "ci95_halfwidth": 0.017336944068365397,
+    "n": 5
+   },
+   "complementary_T_none_n100_test_acc": {
+    "mean": 0.7422222222222222,
+    "std": 0.020544291207889562,
+    "ci95_halfwidth": 0.01800786522263379,
+    "n": 5
+   },
+   "complementary_T_procrustes_full_test_acc": {
+    "mean": 0.9594444444444445,
+    "std": 0.008471083712209403,
+    "ci95_halfwidth": 0.007425232257247865,
+    "n": 5
+   },
+   "complementary_T_procrustes_n100_test_acc": {
+    "mean": 0.8783333333333333,
+    "std": 0.014081990950707328,
+    "ci95_halfwidth": 0.012343409297532842,
+    "n": 5
+   },
+   "complementary_T_random_orthogonal_full_test_acc": {
+    "mean": 0.96,
+    "std": 0.0063949246851229425,
+    "ci95_halfwidth": 0.005605398632315124,
+    "n": 5
+   },
+   "complementary_T_random_orthogonal_n100_test_acc": {
+    "mean": 0.8827777777777778,
+    "std": 0.013088021099321919,
+    "ci95_halfwidth": 0.011472156308661852,
+    "n": 5
+   },
+   "complementary_T_raw_full_test_acc": {
+    "mean": 0.9622222222222222,
+    "std": 0.009128709291752782,
+    "ci95_halfwidth": 0.008001666493091726,
+    "n": 5
+   },
+   "complementary_T_raw_n100_test_acc": {
+    "mean": 0.9,
+    "std": 0.02239516041194041,
+    "ci95_halfwidth": 0.01963022361085949,
+    "n": 5
+   },
+   "redundant_A_test_acc": {
+    "mean": 0.8116666666666668,
+    "std": 0.013088021099321938,
+    "ci95_halfwidth": 0.011472156308661868,
+    "n": 5
+   },
+   "redundant_Z_procrustes_gate": {
+    "mean": 0.35,
+    "std": 0.37914377220257756,
+    "ci95_halfwidth": 0.3323341691731381,
+    "n": 5
+   },
+   "redundant_Z_procrustes_test_acc": {
+    "mean": 0.8088888888888889,
+    "std": 0.009086348463220038,
+    "ci95_halfwidth": 0.007964535589756214,
+    "n": 5
+   },
+   "redundant_Z_procrustes_g1_test_acc": {
+    "mean": 0.8033333333333333,
+    "std": 0.008193267335418137,
+    "ci95_halfwidth": 0.007181715466170821,
+    "n": 5
+   },
+   "redundant_Z_procrustes_g05_test_acc": {
+    "mean": 0.8072222222222223,
+    "std": 0.009337631285539797,
+    "ci95_halfwidth": 0.00818479469489193,
+    "n": 5
+   },
+   "redundant_Z_random_orthogonal_gate": {
+    "mean": 0.0,
+    "std": 0.0,
+    "ci95_halfwidth": 0.0,
+    "n": 5
+   },
+   "redundant_Z_random_orthogonal_test_acc": {
+    "mean": 0.8055555555555556,
+    "std": 0.005555555555555536,
+    "ci95_halfwidth": 0.004869659150999525,
+    "n": 5
+   },
+   "redundant_Z_random_orthogonal_g1_test_acc": {
+    "mean": 0.10222222222222221,
+    "std": 0.056464781987875176,
+    "ci95_halfwidth": 0.04949356361696108,
+    "n": 5
+   },
+   "redundant_Z_random_orthogonal_g05_test_acc": {
+    "mean": 0.5805555555555556,
+    "std": 0.1035071715771484,
+    "ci95_halfwidth": 0.09072803614765326,
+    "n": 5
+   },
+   "redundant_Z_shuffled_anchors_gate": {
+    "mean": 0.0,
+    "std": 0.0,
+    "ci95_halfwidth": 0.0,
+    "n": 5
+   },
+   "redundant_Z_shuffled_anchors_test_acc": {
+    "mean": 0.8055555555555556,
+    "std": 0.005555555555555536,
+    "ci95_halfwidth": 0.004869659150999525,
+    "n": 5
+   },
+   "redundant_Z_shuffled_anchors_g1_test_acc": {
+    "mean": 0.11777777777777776,
+    "std": 0.030276503540974907,
+    "ci95_halfwidth": 0.026538525455144128,
+    "n": 5
+   },
+   "redundant_Z_shuffled_anchors_g05_test_acc": {
+    "mean": 0.7633333333333333,
+    "std": 0.02016521268097951,
+    "ci95_halfwidth": 0.0176755882434811,
+    "n": 5
+   },
+   "redundant_Z_lstsq_adapter_gate": {
+    "mean": 0.4,
+    "std": 0.4541475531146238,
+    "ci95_halfwidth": 0.39807788182716203,
+    "n": 5
+   },
+   "redundant_Z_lstsq_adapter_test_acc": {
+    "mean": 0.8077777777777777,
+    "std": 0.0030429030972509118,
+    "ci95_halfwidth": 0.0026672221643638952,
+    "n": 5
+   },
+   "redundant_Z_lstsq_adapter_g1_test_acc": {
+    "mean": 0.8033333333333333,
+    "std": 0.00989918315622527,
+    "ci95_halfwidth": 0.008677016611943924,
+    "n": 5
+   },
+   "redundant_Z_lstsq_adapter_g05_test_acc": {
+    "mean": 0.8077777777777777,
+    "std": 0.006022078719077423,
+    "ci95_halfwidth": 0.005278584733631095,
+    "n": 5
+   },
+   "redundant_T_none_full_test_acc": {
+    "mean": 0.8255555555555555,
+    "std": 0.01977887013213102,
+    "ci95_halfwidth": 0.017336944068365397,
+    "n": 5
+   },
+   "redundant_T_none_n100_test_acc": {
+    "mean": 0.7422222222222222,
+    "std": 0.020544291207889562,
+    "ci95_halfwidth": 0.01800786522263379,
+    "n": 5
+   },
+   "redundant_T_procrustes_full_test_acc": {
+    "mean": 0.825,
+    "std": 0.026425413320056174,
+    "ci95_halfwidth": 0.023162896042732212,
+    "n": 5
+   },
+   "redundant_T_procrustes_n100_test_acc": {
+    "mean": 0.75,
+    "std": 0.027708246310083343,
+    "ci95_halfwidth": 0.024287348736368394,
+    "n": 5
+   },
+   "redundant_T_random_orthogonal_full_test_acc": {
+    "mean": 0.8233333333333333,
+    "std": 0.022618003317580317,
+    "ci95_halfwidth": 0.01982555402990274,
+    "n": 5
+   },
+   "redundant_T_random_orthogonal_n100_test_acc": {
+    "mean": 0.7488888888888889,
+    "std": 0.024024164789377397,
+    "ci95_halfwidth": 0.021058108904108273,
+    "n": 5
+   },
+   "DIFF_complementary_Z_procrustes_minus_random_orthogonal": {
+    "mean": 0.07055555555555552,
+    "std": 0.027610608088420405,
+    "ci95_halfwidth": 0.02420176506163891,
+    "n": 5
+   },
+   "DIFF_complementary_Z_procrustes_minus_shuffled_anchors": {
+    "mean": 0.07055555555555552,
+    "std": 0.027610608088420405,
+    "ci95_halfwidth": 0.02420176506163891,
+    "n": 5
+   },
+   "DIFF_complementary_Z_procrustes_minus_lstsq_adapter": {
+    "mean": -0.0011111111111111293,
+    "std": 0.021748421256737104,
+    "ci95_halfwidth": 0.019063331746679305,
+    "n": 5
+   },
+   "DIFF_complementary_T_full_procrustes_minus_random_orthogonal": {
+    "mean": -0.0005555555555555758,
+    "std": 0.004969039949999558,
+    "ci95_halfwidth": 0.004355555555555577,
+    "n": 5
+   },
+   "DIFF_complementary_T_full_procrustes_minus_none": {
+    "mean": 0.13388888888888892,
+    "std": 0.016125472526333322,
+    "ci95_halfwidth": 0.014134599873369137,
+    "n": 5
+   },
+   "DIFF_complementary_T_n100_procrustes_minus_random_orthogonal": {
+    "mean": -0.0044444444444444505,
+    "std": 0.00847108371220941,
+    "ci95_halfwidth": 0.007425232257247871,
+    "n": 5
+   },
+   "DIFF_complementary_T_n100_procrustes_minus_none": {
+    "mean": 0.1361111111111111,
+    "std": 0.01619708859679251,
+    "ci95_halfwidth": 0.014197374126885775,
+    "n": 5
+   },
+   "DIFF_redundant_Z_procrustes_minus_random_orthogonal": {
+    "mean": 0.0033333333333333214,
+    "std": 0.004564354645876368,
+    "ci95_halfwidth": 0.004000833246545842,
+    "n": 5
+   },
+   "DIFF_redundant_Z_procrustes_minus_shuffled_anchors": {
+    "mean": 0.0033333333333333214,
+    "std": 0.004564354645876368,
+    "ci95_halfwidth": 0.004000833246545842,
+    "n": 5
+   },
+   "DIFF_redundant_Z_procrustes_minus_lstsq_adapter": {
+    "mean": 0.0011111111111111072,
+    "std": 0.008002700161604379,
+    "ci95_halfwidth": 0.007014675973439209,
+    "n": 5
+   },
+   "DIFF_redundant_T_full_procrustes_minus_random_orthogonal": {
+    "mean": 0.0016666666666666607,
+    "std": 0.011882916464559697,
+    "ci95_halfwidth": 0.010415835522397124,
+    "n": 5
+   },
+   "DIFF_redundant_T_full_procrustes_minus_none": {
+    "mean": -0.0005555555555555536,
+    "std": 0.01793764921218105,
+    "ci95_halfwidth": 0.01572304277403309,
+    "n": 5
+   },
+   "DIFF_redundant_T_n100_procrustes_minus_random_orthogonal": {
+    "mean": 0.0011111111111111293,
+    "std": 0.010318986456114808,
+    "ci95_halfwidth": 0.009044990428510764,
+    "n": 5
+   },
+   "DIFF_redundant_T_n100_procrustes_minus_none": {
+    "mean": 0.007777777777777772,
+    "std": 0.008651339723554094,
+    "ci95_halfwidth": 0.007583233617577987,
+    "n": 5
+   }
+  },
+  "wall_clock_seconds": 59.64218592643738,
+  "known_limitations": [
+   "Toy dataset; split-view proxy for modality gap",
+   "Teachers pretrained with backprop; heads trained with reduced-scale Dust port"
+  ],
+  "evidence_quality": "reproducible_experiment"
+ },
+ "per_seed": {
+  "0": {
+   "B_left_only_test_acc": 0.8083333333333333,
+   "complementary_A_test_acc": 0.8666666666666667,
+   "complementary_Z_procrustes_gate": 0.5,
+   "complementary_Z_procrustes_test_acc": 0.8805555555555555,
+   "complementary_Z_procrustes_g1_test_acc": 0.55,
+   "complementary_Z_procrustes_g05_test_acc": 0.8805555555555555,
+   "complementary_Z_random_orthogonal_gate": 0.0,
+   "complementary_Z_random_orthogonal_test_acc": 0.8083333333333333,
+   "complementary_Z_random_orthogonal_g1_test_acc": 0.06388888888888888,
+   "complementary_Z_random_orthogonal_g05_test_acc": 0.7611111111111111,
+   "complementary_Z_shuffled_anchors_gate": 0.0,
+   "complementary_Z_shuffled_anchors_test_acc": 0.8083333333333333,
+   "complementary_Z_shuffled_anchors_g1_test_acc": 0.08888888888888889,
+   "complementary_Z_shuffled_anchors_g05_test_acc": 0.7638888888888888,
+   "complementary_Z_lstsq_adapter_gate": 0.5,
+   "complementary_Z_lstsq_adapter_test_acc": 0.875,
+   "complementary_Z_lstsq_adapter_g1_test_acc": 0.7222222222222222,
+   "complementary_Z_lstsq_adapter_g05_test_acc": 0.875,
+   "complementary_T_none_full_test_acc": 0.8472222222222222,
+   "complementary_T_none_n100_test_acc": 0.7611111111111111,
+   "complementary_T_procrustes_full_test_acc": 0.9638888888888889,
+   "complementary_T_procrustes_n100_test_acc": 0.8916666666666667,
+   "complementary_T_random_orthogonal_full_test_acc": 0.9638888888888889,
+   "complementary_T_random_orthogonal_n100_test_acc": 0.8888888888888888,
+   "complementary_T_raw_full_test_acc": 0.9638888888888889,
+   "complementary_T_raw_n100_test_acc": 0.925,
+   "redundant_A_test_acc": 0.8055555555555556,
+   "redundant_Z_procrustes_gate": 0.0,
+   "redundant_Z_procrustes_test_acc": 0.8083333333333333,
+   "redundant_Z_procrustes_g1_test_acc": 0.8027777777777778,
+   "redundant_Z_procrustes_g05_test_acc": 0.8111111111111111,
+   "redundant_Z_random_orthogonal_gate": 0.0,
+   "redundant_Z_random_orthogonal_test_acc": 0.8083333333333333,
+   "redundant_Z_random_orthogonal_g1_test_acc": 0.016666666666666666,
+   "redundant_Z_random_orthogonal_g05_test_acc": 0.425,
+   "redundant_Z_shuffled_anchors_gate": 0.0,
+   "redundant_Z_shuffled_anchors_test_acc": 0.8083333333333333,
+   "redundant_Z_shuffled_anchors_g1_test_acc": 0.09444444444444444,
+   "redundant_Z_shuffled_anchors_g05_test_acc": 0.75,
+   "redundant_Z_lstsq_adapter_gate": 0.0,
+   "redundant_Z_lstsq_adapter_test_acc": 0.8083333333333333,
+   "redundant_Z_lstsq_adapter_g1_test_acc": 0.8055555555555556,
+   "redundant_Z_lstsq_adapter_g05_test_acc": 0.8111111111111111,
+   "redundant_T_none_full_test_acc": 0.8472222222222222,
+   "redundant_T_none_n100_test_acc": 0.7611111111111111,
+   "redundant_T_procrustes_full_test_acc": 0.8416666666666667,
+   "redundant_T_procrustes_n100_test_acc": 0.7666666666666667,
+   "redundant_T_random_orthogonal_full_test_acc": 0.8277777777777777,
+   "redundant_T_random_orthogonal_n100_test_acc": 0.7638888888888888
+  },
+  "1": {
+   "B_left_only_test_acc": 0.7972222222222223,
+   "complementary_A_test_acc": 0.8611111111111112,
+   "complementary_Z_procrustes_gate": 0.5,
+   "complementary_Z_procrustes_test_acc": 0.8472222222222222,
+   "complementary_Z_procrustes_g1_test_acc": 0.5888888888888889,
+   "complementary_Z_procrustes_g05_test_acc": 0.8472222222222222,
+   "complementary_Z_random_orthogonal_gate": 0.0,
+   "complementary_Z_random_orthogonal_test_acc": 0.7972222222222223,
+   "complementary_Z_random_orthogonal_g1_test_acc": 0.075,
+   "complementary_Z_random_orthogonal_g05_test_acc": 0.6361111111111111,
+   "complementary_Z_shuffled_anchors_gate": 0.0,
+   "complementary_Z_shuffled_anchors_test_acc": 0.7972222222222223,
+   "complementary_Z_shuffled_anchors_g1_test_acc": 0.08055555555555556,
+   "complementary_Z_shuffled_anchors_g05_test_acc": 0.7027777777777777,
+   "complementary_Z_lstsq_adapter_gate": 0.5,
+   "complementary_Z_lstsq_adapter_test_acc": 0.8722222222222222,
+   "complementary_Z_lstsq_adapter_g1_test_acc": 0.7111111111111111,
+   "complementary_Z_lstsq_adapter_g05_test_acc": 0.8722222222222222,
+   "complementary_T_none_full_test_acc": 0.7944444444444444,
+   "complementary_T_none_n100_test_acc": 0.7361111111111112,
+   "complementary_T_procrustes_full_test_acc": 0.9472222222222222,
+   "complementary_T_procrustes_n100_test_acc": 0.875,
+   "complementary_T_random_orthogonal_full_test_acc": 0.9555555555555556,
+   "complementary_T_random_orthogonal_n100_test_acc": 0.8888888888888888,
+   "complementary_T_raw_full_test_acc": 0.9638888888888889,
+   "complementary_T_raw_n100_test_acc": 0.9027777777777778,
+   "redundant_A_test_acc": 0.8222222222222222,
+   "redundant_Z_procrustes_gate": 0.0,
+   "redundant_Z_procrustes_test_acc": 0.7972222222222223,
+   "redundant_Z_procrustes_g1_test_acc": 0.8,
+   "redundant_Z_procrustes_g05_test_acc": 0.8083333333333333,
+   "redundant_Z_random_orthogonal_gate": 0.0,
+   "redundant_Z_random_orthogonal_test_acc": 0.7972222222222223,
+   "redundant_Z_random_orthogonal_g1_test_acc": 0.07777777777777778,
+   "redundant_Z_random_orthogonal_g05_test_acc": 0.5583333333333333,
+   "redundant_Z_shuffled_anchors_gate": 0.0,
+   "redundant_Z_shuffled_anchors_test_acc": 0.7972222222222223,
+   "redundant_Z_shuffled_anchors_g1_test_acc": 0.07777777777777778,
+   "redundant_Z_shuffled_anchors_g05_test_acc": 0.75,
+   "redundant_Z_lstsq_adapter_gate": 0.75,
+   "redundant_Z_lstsq_adapter_test_acc": 0.8083333333333333,
+   "redundant_Z_lstsq_adapter_g1_test_acc": 0.8083333333333333,
+   "redundant_Z_lstsq_adapter_g05_test_acc": 0.8111111111111111,
+   "redundant_T_none_full_test_acc": 0.7944444444444444,
+   "redundant_T_none_n100_test_acc": 0.7361111111111112,
+   "redundant_T_procrustes_full_test_acc": 0.7833333333333333,
+   "redundant_T_procrustes_n100_test_acc": 0.7444444444444445,
+   "redundant_T_random_orthogonal_full_test_acc": 0.7944444444444444,
+   "redundant_T_random_orthogonal_n100_test_acc": 0.7583333333333333
+  },
+  "2": {
+   "B_left_only_test_acc": 0.8083333333333333,
+   "complementary_A_test_acc": 0.8611111111111112,
+   "complementary_Z_procrustes_gate": 0.5,
+   "complementary_Z_procrustes_test_acc": 0.8444444444444444,
+   "complementary_Z_procrustes_g1_test_acc": 0.5305555555555556,
+   "complementary_Z_procrustes_g05_test_acc": 0.8444444444444444,
+   "complementary_Z_random_orthogonal_gate": 0.0,
+   "complementary_Z_random_orthogonal_test_acc": 0.8083333333333333,
+   "complementary_Z_random_orthogonal_g1_test_acc": 0.04722222222222222,
+   "complementary_Z_random_orthogonal_g05_test_acc": 0.7388888888888889,
+   "complementary_Z_shuffled_anchors_gate": 0.0,
+   "complementary_Z_shuffled_anchors_test_acc": 0.8083333333333333,
+   "complementary_Z_shuffled_anchors_g1_test_acc": 0.16111111111111112,
+   "complementary_Z_shuffled_anchors_g05_test_acc": 0.7916666666666666,
+   "complementary_Z_lstsq_adapter_gate": 0.5,
+   "complementary_Z_lstsq_adapter_test_acc": 0.8666666666666667,
+   "complementary_Z_lstsq_adapter_g1_test_acc": 0.7111111111111111,
+   "complementary_Z_lstsq_adapter_g05_test_acc": 0.8666666666666667,
+   "complementary_T_none_full_test_acc": 0.8361111111111111,
+   "complementary_T_none_n100_test_acc": 0.7666666666666667,
+   "complementary_T_procrustes_full_test_acc": 0.9555555555555556,
+   "complementary_T_procrustes_n100_test_acc": 0.8833333333333333,
+   "complementary_T_random_orthogonal_full_test_acc": 0.9555555555555556,
+   "complementary_T_random_orthogonal_n100_test_acc": 0.8944444444444445,
+   "complementary_T_raw_full_test_acc": 0.9472222222222222,
+   "complementary_T_raw_n100_test_acc": 0.9138888888888889,
+   "redundant_A_test_acc": 0.8222222222222222,
+   "redundant_Z_procrustes_gate": 0.75,
+   "redundant_Z_procrustes_test_acc": 0.8111111111111111,
+   "redundant_Z_procrustes_g1_test_acc": 0.8111111111111111,
+   "redundant_Z_procrustes_g05_test_acc": 0.8083333333333333,
+   "redundant_Z_random_orthogonal_gate": 0.0,
+   "redundant_Z_random_orthogonal_test_acc": 0.8083333333333333,
+   "redundant_Z_random_orthogonal_g1_test_acc": 0.12222222222222222,
+   "redundant_Z_random_orthogonal_g05_test_acc": 0.6055555555555555,
+   "redundant_Z_shuffled_anchors_gate": 0.0,
+   "redundant_Z_shuffled_anchors_test_acc": 0.8083333333333333,
+   "redundant_Z_shuffled_anchors_g1_test_acc": 0.12777777777777777,
+   "redundant_Z_shuffled_anchors_g05_test_acc": 0.7666666666666667,
+   "redundant_Z_lstsq_adapter_gate": 0.25,
+   "redundant_Z_lstsq_adapter_test_acc": 0.8083333333333333,
+   "redundant_Z_lstsq_adapter_g1_test_acc": 0.8055555555555556,
+   "redundant_Z_lstsq_adapter_g05_test_acc": 0.8083333333333333,
+   "redundant_T_none_full_test_acc": 0.8361111111111111,
+   "redundant_T_none_n100_test_acc": 0.7666666666666667,
+   "redundant_T_procrustes_full_test_acc": 0.8222222222222222,
+   "redundant_T_procrustes_n100_test_acc": 0.7888888888888889,
+   "redundant_T_random_orthogonal_full_test_acc": 0.8083333333333333,
+   "redundant_T_random_orthogonal_n100_test_acc": 0.775
+  },
+  "3": {
+   "B_left_only_test_acc": 0.8027777777777778,
+   "complementary_A_test_acc": 0.8361111111111111,
+   "complementary_Z_procrustes_gate": 0.5,
+   "complementary_Z_procrustes_test_acc": 0.8972222222222223,
+   "complementary_Z_procrustes_g1_test_acc": 0.6305555555555555,
+   "complementary_Z_procrustes_g05_test_acc": 0.8972222222222223,
+   "complementary_Z_random_orthogonal_gate": 0.0,
+   "complementary_Z_random_orthogonal_test_acc": 0.8027777777777778,
+   "complementary_Z_random_orthogonal_g1_test_acc": 0.14444444444444443,
+   "complementary_Z_random_orthogonal_g05_test_acc": 0.6666666666666666,
+   "complementary_Z_shuffled_anchors_gate": 0.0,
+   "complementary_Z_shuffled_anchors_test_acc": 0.8027777777777778,
+   "complementary_Z_shuffled_anchors_g1_test_acc": 0.13055555555555556,
+   "complementary_Z_shuffled_anchors_g05_test_acc": 0.7138888888888889,
+   "complementary_Z_lstsq_adapter_gate": 0.5,
+   "complementary_Z_lstsq_adapter_test_acc": 0.8722222222222222,
+   "complementary_Z_lstsq_adapter_g1_test_acc": 0.7166666666666667,
+   "complementary_Z_lstsq_adapter_g05_test_acc": 0.8722222222222222,
+   "complementary_T_none_full_test_acc": 0.8277777777777777,
+   "complementary_T_none_n100_test_acc": 0.725,
+   "complementary_T_procrustes_full_test_acc": 0.9611111111111111,
+   "complementary_T_procrustes_n100_test_acc": 0.8861111111111111,
+   "complementary_T_random_orthogonal_full_test_acc": 0.9555555555555556,
+   "complementary_T_random_orthogonal_n100_test_acc": 0.8805555555555555,
+   "complementary_T_raw_full_test_acc": 0.9638888888888889,
+   "complementary_T_raw_n100_test_acc": 0.8916666666666667,
+   "redundant_A_test_acc": 0.7916666666666666,
+   "redundant_Z_procrustes_gate": 0.25,
+   "redundant_Z_procrustes_test_acc": 0.8055555555555556,
+   "redundant_Z_procrustes_g1_test_acc": 0.7916666666666666,
+   "redundant_Z_procrustes_g05_test_acc": 0.7916666666666666,
+   "redundant_Z_random_orthogonal_gate": 0.0,
+   "redundant_Z_random_orthogonal_test_acc": 0.8027777777777778,
+   "redundant_Z_random_orthogonal_g1_test_acc": 0.13333333333333333,
+   "redundant_Z_random_orthogonal_g05_test_acc": 0.7111111111111111,
+   "redundant_Z_shuffled_anchors_gate": 0.0,
+   "redundant_Z_shuffled_anchors_test_acc": 0.8027777777777778,
+   "redundant_Z_shuffled_anchors_g1_test_acc": 0.14444444444444443,
+   "redundant_Z_shuffled_anchors_g05_test_acc": 0.7527777777777778,
+   "redundant_Z_lstsq_adapter_gate": 0.0,
+   "redundant_Z_lstsq_adapter_test_acc": 0.8027777777777778,
+   "redundant_Z_lstsq_adapter_g1_test_acc": 0.7861111111111111,
+   "redundant_Z_lstsq_adapter_g05_test_acc": 0.7972222222222223,
+   "redundant_T_none_full_test_acc": 0.8277777777777777,
+   "redundant_T_none_n100_test_acc": 0.725,
+   "redundant_T_procrustes_full_test_acc": 0.825,
+   "redundant_T_procrustes_n100_test_acc": 0.725,
+   "redundant_T_random_orthogonal_full_test_acc": 0.8333333333333334,
+   "redundant_T_random_orthogonal_n100_test_acc": 0.7277777777777777
+  },
+  "4": {
+   "B_left_only_test_acc": 0.8111111111111111,
+   "complementary_A_test_acc": 0.8611111111111112,
+   "complementary_Z_procrustes_gate": 0.5,
+   "complementary_Z_procrustes_test_acc": 0.9111111111111111,
+   "complementary_Z_procrustes_g1_test_acc": 0.6416666666666667,
+   "complementary_Z_procrustes_g05_test_acc": 0.9111111111111111,
+   "complementary_Z_random_orthogonal_gate": 0.0,
+   "complementary_Z_random_orthogonal_test_acc": 0.8111111111111111,
+   "complementary_Z_random_orthogonal_g1_test_acc": 0.08055555555555556,
+   "complementary_Z_random_orthogonal_g05_test_acc": 0.7277777777777777,
+   "complementary_Z_shuffled_anchors_gate": 0.0,
+   "complementary_Z_shuffled_anchors_test_acc": 0.8111111111111111,
+   "complementary_Z_shuffled_anchors_g1_test_acc": 0.09444444444444444,
+   "complementary_Z_shuffled_anchors_g05_test_acc": 0.7722222222222223,
+   "complementary_Z_lstsq_adapter_gate": 0.5,
+   "complementary_Z_lstsq_adapter_test_acc": 0.9,
+   "complementary_Z_lstsq_adapter_g1_test_acc": 0.725,
+   "complementary_Z_lstsq_adapter_g05_test_acc": 0.9,
+   "complementary_T_none_full_test_acc": 0.8222222222222222,
+   "complementary_T_none_n100_test_acc": 0.7222222222222222,
+   "complementary_T_procrustes_full_test_acc": 0.9694444444444444,
+   "complementary_T_procrustes_n100_test_acc": 0.8555555555555555,
+   "complementary_T_random_orthogonal_full_test_acc": 0.9694444444444444,
+   "complementary_T_random_orthogonal_n100_test_acc": 0.8611111111111112,
+   "complementary_T_raw_full_test_acc": 0.9722222222222222,
+   "complementary_T_raw_n100_test_acc": 0.8666666666666667,
+   "redundant_A_test_acc": 0.8166666666666667,
+   "redundant_Z_procrustes_gate": 0.75,
+   "redundant_Z_procrustes_test_acc": 0.8222222222222222,
+   "redundant_Z_procrustes_g1_test_acc": 0.8111111111111111,
+   "redundant_Z_procrustes_g05_test_acc": 0.8166666666666667,
+   "redundant_Z_random_orthogonal_gate": 0.0,
+   "redundant_Z_random_orthogonal_test_acc": 0.8111111111111111,
+   "redundant_Z_random_orthogonal_g1_test_acc": 0.16111111111111112,
+   "redundant_Z_random_orthogonal_g05_test_acc": 0.6027777777777777,
+   "redundant_Z_shuffled_anchors_gate": 0.0,
+   "redundant_Z_shuffled_anchors_test_acc": 0.8111111111111111,
+   "redundant_Z_shuffled_anchors_g1_test_acc": 0.14444444444444443,
+   "redundant_Z_shuffled_anchors_g05_test_acc": 0.7972222222222223,
+   "redundant_Z_lstsq_adapter_gate": 1.0,
+   "redundant_Z_lstsq_adapter_test_acc": 0.8111111111111111,
+   "redundant_Z_lstsq_adapter_g1_test_acc": 0.8111111111111111,
+   "redundant_Z_lstsq_adapter_g05_test_acc": 0.8111111111111111,
+   "redundant_T_none_full_test_acc": 0.8222222222222222,
+   "redundant_T_none_n100_test_acc": 0.7222222222222222,
+   "redundant_T_procrustes_full_test_acc": 0.8527777777777777,
+   "redundant_T_procrustes_n100_test_acc": 0.725,
+   "redundant_T_random_orthogonal_full_test_acc": 0.8527777777777777,
+   "redundant_T_random_orthogonal_n100_test_acc": 0.7194444444444444
+  }
+ }
+}

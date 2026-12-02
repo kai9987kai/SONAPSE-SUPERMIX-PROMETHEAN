@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PROMETHEAN research dashboard</title>
+<style>
+:root{--bg:#fbfaf7;--fg:#1d1d1b;--mute:#6b6a65;--line:#dedbd2;--acc:#2f5d8a;--warn:#a4452c;--ok:#3d7a4a}
+@media (prefers-color-scheme:dark){:root{--bg:#161615;--fg:#ecebe6;--mute:#9b9a94;--line:#34332f;--acc:#7fa8d1;--warn:#e08b6f;--ok:#87c095}}
+*{box-sizing:border-box}body{margin:0;font:14px/1.45 system-ui,sans-serif;background:var(--bg);color:var(--fg)}
+header{padding:18px 24px;border-bottom:1px solid var(--line)}h1{font-size:18px;margin:0}header p{margin:4px 0 0;color:var(--mute)}
+nav{display:flex;gap:4px;padding:8px 24px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+nav button{background:none;border:1px solid transparent;border-radius:6px;padding:6px 10px;color:var(--fg);cursor:pointer;font:inherit}
+nav button.on{border-color:var(--line);background:color-mix(in srgb,var(--acc) 10%,transparent)}
+main{padding:16px 24px;max-width:1200px}section{display:none}section.on{display:block}
+.tag{display:inline-block;font-size:11px;padding:1px 6px;border-radius:4px;border:1px solid var(--line);color:var(--mute);margin-left:6px}
+.tag.m{color:var(--ok);border-color:var(--ok)}.tag.i{color:var(--warn);border-color:var(--warn)}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}td,th{padding:4px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{color:var(--mute);font-weight:500}td.n{text-align:right}.pos{color:var(--ok)}.neg{color:var(--warn)}
+select,input{font:inherit;background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:4px 6px}
+svg text{fill:var(--fg);font-size:11px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(14px,1fr));gap:3px;max-width:520px}
+.u{height:14px;border-radius:3px;border:1px solid var(--line);cursor:pointer}.u.off{background:var(--warn)}.u.on{background:color-mix(in srgb,var(--acc) 35%,transparent)}
+code{background:color-mix(in srgb,var(--fg) 7%,transparent);padding:1px 5px;border-radius:4px}
+.big{font-size:28px;font-weight:600}
+</style></head><body>
+<header><h1>SONAPSE-SUPERMIX PROMETHEAN — research dashboard <a href="live.html" style="font-size:13px;font-weight:400;margin-left:10px">Live inference →</a> <a href="train.html" style="font-size:13px;font-weight:400;margin-left:10px">Live training →</a></h1>
+<p>Every panel is <span class="tag m">measured</span>: computed from real runs, or live on real weights. Training happens only in the engine (<code>src/promethean</code>); <a href="train.html">Live training</a> drives it through <code>dashboard/server.py</code>.</p></header>
+<nav id="nav"></nav><main>
+<section id="experiments"><h2>Experiments &amp; ablations <span class="tag m">measured</span></h2>
+<p><select id="expSel"></select> <label><input type="checkbox" id="onlyDiff" checked> paired differences only</label></p>
+<div id="expLim" style="color:var(--mute)"></div><table id="expTab"></table></section>
+<section id="connectome"><h2>Connectome <span class="tag m">activations measured</span><span class="tag m">layout from graph topology</span></h2><p style="color:var(--mute)">x = longest-path depth from the input (delayed feedback edges excluded), node size = units, edge width = mean |w|, dashed edge = delayed, dashed ring = frozen region.</p><svg id="cg" width="100%" height="360" viewBox="0 0 900 360"></svg><table id="regTab"></table></section>
+<section id="alignment"><h2>Representation alignment (PCA-2, test split) <span class="tag m">measured</span></h2><p id="alNote" style="color:var(--mute)"></p>
+<p>Class filter <select id="clsSel"><option value="-1">all</option></select></p><svg id="al" width="100%" height="460" viewBox="0 0 700 460"></svg></section>
+<section id="curves"><h2>Learning curves <span class="tag m">measured</span></h2><p id="cvNote" style="color:var(--mute)"></p><svg id="cv" width="100%" height="320" viewBox="0 0 700 320"></svg></section>
+<section id="lab"><h2>Causal intervention lab <span class="tag m">computed live on real weights</span></h2>
+<p>A Dust-trained 64-32-10 student (strictly forward-only training) and 300 frozen test images. Click hidden units to silence them, scale them, or add noise; accuracy is recomputed exactly in the browser. <button id="reset">Restore original</button></p>
+<p>Hidden-unit gain <input type="range" id="gain" min="0" max="2" step="0.05" value="1"> <span id="gainV">1.00</span> &nbsp; Noise σ <input type="range" id="noise" min="0" max="2" step="0.05" value="0"> <span id="noiseV">0.00</span></p>
+<div class="grid" id="units"></div><p>Accuracy: <span class="big" id="labAcc"></span> <span id="labDelta"></span></p><table id="perCls"></table></section>
+<section id="commands"><h2>Training controls, export, replay</h2><p>Interactive training runs on the <a href="train.html">Live training</a> page (continues from the latest finished model). Batch experiments and export use these exact commands from the project root.</p><table id="cmdTab"></table></section>
+</main>
+<script>
+const $=s=>document.querySelector(s), NS="http://www.w3.org/2000/svg";
+const el=(t,a={},p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p&&p.appendChild(e);return e};
+const tabs=["experiments","connectome","alignment","curves","lab","commands"];
+tabs.forEach(t=>{const b=document.createElement("button");b.textContent=t;b.onclick=()=>show(t);$("#nav").appendChild(b)});
+function show(t){document.querySelectorAll("section").forEach(s=>s.classList.toggle("on",s.id===t));document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.textContent===t))}
+const fmt=v=>typeof v==="number"?(Math.abs(v)>=100?v.toFixed(0):v.toFixed(4)):v;
+fetch("data.json",{cache:"no-store"}).then(r=>r.json()).then(D=>{
+ // experiments
+ const ex=D.experiments.items; ex.forEach((e,i)=>{const o=document.createElement("option");o.value=i;o.textContent=e.protocol+"  ("+e.file+")";$("#expSel").appendChild(o)});
+ const rex=()=>{const e=ex[$("#expSel").value];const only=$("#onlyDiff").checked;$("#expLim").textContent="Limitations: "+(e.limitations||[]).join(" · ");
+  const rows=Object.entries(only&&Object.keys(e.diffs).length?e.diffs:{...e.metrics,...e.diffs});
+  $("#expTab").innerHTML="<tr><th>metric</th><th>mean</th><th>sd</th><th>95% CI ±</th><th>n</th><th>seeds &gt;0</th></tr>"+rows.map(([k,v])=>{
+   const c=v.ci95_halfwidth,sig=k.startsWith("DIFF_")&&c!=null&&Math.abs(v.mean)>c;const cls=sig?(v.mean>0?"pos":"neg"):"";
+   return `<tr><td>${k}</td><td class="n ${cls}">${fmt(v.mean)}</td><td class="n">${fmt(v.std)}</td><td class="n">${c==null?"":fmt(c)}</td><td class="n">${v.n}</td><td class="n">${v.n_positive??""}</td></tr>`}).join("")};
+ $("#expSel").onchange=rex;$("#onlyDiff").onchange=rex;rex();
+ // connectome
+ const C=D.connectome,svg=$("#cg"),pos=C.layout;
+ C.edges.forEach(e=>{const a=pos[e.src],b=pos[e.dst];el("line",{x1:a[0],y1:a[1],x2:b[0],y2:b[1],stroke:e.sign<0?"var(--warn)":"var(--acc)","stroke-width":1+6*Math.min(1,e.mean_abs_w),"stroke-dasharray":e.delay?"6 4":""},svg);
+  el("text",{x:(a[0]+b[0])/2,y:(a[1]+b[1])/2-6},svg).textContent=`${e.n} syn${e.delay?", delay "+e.delay:""}`});
+ const mx=Math.max(...C.regions.map(r=>r.mean_activation));
+ C.regions.forEach(r=>{const p=pos[r.name];el("circle",{cx:p[0],cy:p[1],r:14+Math.sqrt(r.size)*3,fill:`color-mix(in srgb,var(--acc) ${10+80*r.mean_activation/mx}%,var(--bg))`,stroke:"var(--fg)","stroke-dasharray":r.frozen?"3 3":""},svg);
+  el("text",{x:p[0],y:p[1]+4,"text-anchor":"middle"},svg).textContent=r.name});
+ $("#regTab").innerHTML="<tr><th>region</th><th>kind</th><th>size</th><th>frozen</th><th>plasticity</th><th>params in</th><th>mean |activation| (measured)</th></tr>"+C.regions.map(r=>`<tr><td>${r.name}</td><td>${r.kind}</td><td class="n">${r.size}</td><td>${r.frozen}</td><td>${r.plasticity}</td><td class="n">${r.params}</td><td class="n">${r.mean_activation.toFixed(3)}</td></tr>`).join("");
+ // alignment
+ $("#alNote").textContent=D.alignment.note;for(let c=0;c<10;c++){const o=document.createElement("option");o.value=c;o.textContent=c;$("#clsSel").appendChild(o)}
+ const pal=["#2f5d8a","#c06c2b","#3d7a4a","#8a3b6e","#6d6a1f","#29767a","#9c3f3f","#555aa6","#7a5b2e","#3e6f9c"];
+ const ral=()=>{const s=$("#al");s.innerHTML="";const P=D.alignment.points,xs=P.map(p=>p.x),ys=P.map(p=>p.y);
+  const x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys),f=+$("#clsSel").value;
+  P.forEach(p=>{if(f>=0&&p.cls!==f)return;const X=30+640*(p.x-x0)/(x1-x0),Y=440-420*(p.y-y0)/(y1-y0);
+   if(p.src==="A")el("circle",{cx:X,cy:Y,r:3,fill:"none",stroke:pal[p.cls]},s);else{el("path",{d:`M${X-3} ${Y-3}L${X+3} ${Y+3}M${X-3} ${Y+3}L${X+3} ${Y-3}`,stroke:pal[p.cls]},s)}})};
+ $("#clsSel").onchange=ral;ral();
+ // curves
+ const V=D.curves;$("#cvNote").textContent=V.note;const cs=$("#cv");const sx=s=>50+620*s/V.step.at(-1),sy=a=>290-270*a;
+ [0,.25,.5,.75,1].forEach(a=>{el("line",{x1:50,x2:670,y1:sy(a),y2:sy(a),stroke:"var(--line)"},cs);el("text",{x:10,y:sy(a)+4},cs).textContent=a});
+ [["dust_val","var(--acc)","Dust (forward-only)"],["bp_val","var(--warn)","backprop"]].forEach(([k,c,l],i)=>{el("polyline",{points:V.step.map((s,j)=>sx(s)+","+sy(V[k][j])).join(" "),fill:"none",stroke:c,"stroke-width":2},cs);el("text",{x:sx(V.step.at(-1))-140,y:sy(V[k].at(-1))+16+12*i,fill:c},cs).textContent=l});
+ // causal lab
+ const L=D.causal_lab,H=L.W1[0].length,mask=Array(H).fill(1);let base=null;
+ const seededNoise=(i,j)=>{let x=Math.sin(i*9301+j*49297)*233280;return (x-Math.floor(x))*2-1};
+ const evalLab=()=>{const g=+$("#gain").value,ns=+$("#noise").value;$("#gainV").textContent=g.toFixed(2);$("#noiseV").textContent=ns.toFixed(2);
+  let ok=0;const pc=Array(10).fill(0),pn=Array(10).fill(0);
+  L.X.forEach((x,i)=>{const h=[];for(let j=0;j<H;j++){let z=L.b1[j];for(let k=0;k<64;k++)z+=x[k]*L.W1[k][j];z=Math.max(0,z)*g*mask[j]+ns*seededNoise(i,j)*mask[j];h.push(z)}
+   let best=-1e9,arg=0;for(let c=0;c<10;c++){let o=L.b2[c];for(let j=0;j<H;j++)o+=h[j]*L.W2[j][c];if(o>best){best=o;arg=c}}
+   pn[L.y[i]]++;if(arg===L.y[i]){ok++;pc[L.y[i]]++}});
+  const a=ok/L.X.length;if(base===null)base=a;$("#labAcc").textContent=a.toFixed(3);const d=a-base;$("#labDelta").innerHTML=d?`<span class="${d<0?"neg":"pos"}">Δ ${d.toFixed(3)}</span>`:"";
+  $("#perCls").innerHTML="<tr><th>class</th>"+pc.map((_,c)=>`<th>${c}</th>`).join("")+"</tr><tr><td>acc</td>"+pc.map((v,c)=>`<td class="n">${(v/pn[c]).toFixed(2)}</td>`).join("")+"</tr>"};
+ for(let j=0;j<H;j++){const u=document.createElement("div");u.className="u on";u.title="hidden unit "+j;u.onclick=()=>{mask[j]=1-mask[j];u.className="u "+(mask[j]?"on":"off");evalLab()};$("#units").appendChild(u)}
+ $("#gain").oninput=evalLab;$("#noise").oninput=evalLab;$("#reset").onclick=()=>{mask.fill(1);document.querySelectorAll(".u").forEach(u=>u.className="u on");$("#gain").value=1;$("#noise").value=0;evalLab()};evalLab();
+ $("#cmdTab").innerHTML=Object.entries(D.commands).map(([k,v])=>`<tr><td>${k}</td><td><code>${v}</code></td></tr>`).join("");
+ show("experiments");
+}).catch(e=>{document.querySelector("main").innerHTML="<p>Could not load data.json — run <code>python scripts/build_dashboard_data.py</code> then serve this folder: <code>python -m http.server 8765 -d dashboard</code>.</p><pre>"+e+"</pre>"});
+</script></body></html>

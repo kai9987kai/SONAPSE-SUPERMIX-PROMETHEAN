@@ -1,0 +1,14 @@
+[run ] stage 6 h3_h10_structural: C:\Users\kai99\New folder (3)\PROMETHEAN-Antigravity-Prompt\experiments\ablations\h3_h10_structural.py --seeds 5
+[completed] h3_h10_structural in 51s
+[run ] stage 6 h4_paired: C:\Users\kai99\New folder (3)\PROMETHEAN-Antigravity-Prompt\experiments\compression\h4_paired_pruning.py --seeds 5
+[completed] h4_paired in 9s
+[run ] stage 7 h7_continual: C:\Users\kai99\New folder (3)\PROMETHEAN-Antigravity-Prompt\experiments\continual\h7_continual.py --seeds 5
+[completed] h7_continual in 233s
+[run ] stage 8 h6_crossmodal: C:\Users\kai99\New folder (3)\PROMETHEAN-Antigravity-Prompt\experiments\multimodal\h6_crossmodal.py --seeds 5
+[completed] h6_crossmodal in 31s
+[run ] stage 8 h9_multiteacher: C:\Users\kai99\New folder (3)\PROMETHEAN-Antigravity-Prompt\experiments\compression\h9_multiteacher.py --seeds 8
+[completed] h9_multiteacher in 233s
+[run ] stage 10 h8_imagination: C:\Users\kai99\New folder (3)\PROMETHEAN-Antigravity-Prompt\experiments\continual\h8_imagination.py --seeds 5
+[completed] h8_imagination in 352s
+[run ] stage 10 estimator_protocols: C:\Users\kai99\New folder (3)\PROMETHEAN-Antigravity-Prompt\experiments\dust\estimator_protocols.py --seeds 5
+[completed] estimator_protocols in 208s

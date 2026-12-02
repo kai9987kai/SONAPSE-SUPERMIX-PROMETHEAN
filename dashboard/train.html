@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PROMETHEAN — live training</title>
+<style>
+:root{--bg:#fbfaf7;--fg:#1d1d1b;--mute:#6b6a65;--line:#dedbd2;--acc:#2f5d8a;--warn:#a4452c;--ok:#3d7a4a;--c2:#b07d2b}
+@media (prefers-color-scheme:dark){:root{--bg:#161615;--fg:#ecebe6;--mute:#9b9a94;--line:#34332f;--acc:#7fa8d1;--warn:#e08b6f;--ok:#87c095;--c2:#d6a85a}}
+*{box-sizing:border-box}body{margin:0;font:14px/1.45 system-ui,sans-serif;background:var(--bg);color:var(--fg)}
+header{padding:18px 24px;border-bottom:1px solid var(--line)}h1{font-size:18px;margin:0}header p{margin:4px 0 0;color:var(--mute);max-width:980px}
+a{color:var(--acc)}main{padding:16px 24px;max-width:1240px;display:grid;grid-template-columns:330px 1fr;gap:28px}
+@media (max-width:900px){main{grid-template-columns:1fr}}
+h2{font-size:15px;margin:18px 0 8px}h2:first-child{margin-top:0}.mute{color:var(--mute)}
+button,select,input{font:inherit;background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:5px 10px}
+button{cursor:pointer}button.primary{background:var(--acc);color:var(--bg);border-color:var(--acc)}button:disabled{opacity:.5;cursor:default}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:6px 0}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;font-variant-numeric:tabular-nums}.kv b{font-weight:500;color:var(--mute)}
+.big{font-size:30px;font-weight:650;font-variant-numeric:tabular-nums}
+.tag{font-size:11px;padding:1px 6px;border-radius:4px;border:1px solid var(--ok);color:var(--ok)}.tag.w{border-color:var(--warn);color:var(--warn)}
+.ex{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:8px}
+.ex div{border:1px solid var(--line);border-radius:6px;padding:4px;text-align:center;font-variant-numeric:tabular-nums;font-size:12px}
+.ex div.bad{border-color:var(--warn)}.ex div.good{border-color:var(--ok)}
+.ex canvas{width:48px;height:48px;image-rendering:pixelated;display:block;margin:0 auto 2px}
+.units{display:grid;grid-template-columns:repeat(auto-fill,minmax(18px,1fr));gap:3px}.units span{height:18px;border-radius:3px;border:1px solid var(--line)}
+svg text{fill:var(--mute);font-size:11px}
+#ev{max-height:180px;overflow:auto;font:12px/1.5 ui-monospace,monospace;border:1px solid var(--line);border-radius:6px;padding:6px}
+canvas#pad{border:1px solid var(--line);border-radius:8px;background:#000;touch-action:none;width:160px;height:160px;cursor:crosshair}
+.bars div{display:grid;grid-template-columns:14px 1fr 44px;gap:6px;align-items:center;font-size:12px;font-variant-numeric:tabular-nums}
+.bars i{display:block;height:10px;background:var(--acc);border-radius:2px}
+</style></head><body>
+<header><h1>PROMETHEAN — live training <span class="tag">real training, real metrics</span></h1>
+<p>Continues training from the <b>latest finished model</b> in <code>checkpoints/</code>. Every number here comes from the engine (<code>src/promethean/runtime/live.py</code>) while it trains: updates use the train split only, the curve and examples use the validation split, and the frozen test split is scored only when you save. <a href="index.html">Research dashboard</a> · <a href="live.html">Live inference</a></p></header>
+<main>
+<section>
+<h2>Model</h2>
+<div class="kv" id="mk"></div>
+<div class="row"><button id="reload">Reload latest finished model</button></div>
+<h2>Training</h2>
+<div class="row"><label>Optimiser <select id="opt">
+<option value="dust">Dust reference (forward-only)</option>
+<option value="nodepert">Node perturbation (forward-only)</option>
+<option value="backprop">Backprop (baseline / hybrid)</option></select></label></div>
+<div class="row"><label>Learning rate <input id="lr" type="number" step="0.005" min="0.001" max="1" value="0.05" style="width:90px"></label>
+<label>Batch <input id="bs" type="number" step="8" min="8" max="512" value="64" style="width:70px"></label><button id="apply">Apply</button></div>
+<div class="row"><button class="primary" id="go">▶ Start</button><button id="save">Save checkpoint</button></div>
+<div id="fo" class="mute"></div>
+<h2>Structure (between training intervals)</h2>
+<div class="row"><button id="grow">Grow +4 hidden units</button></div>
+<div class="row"><select id="pm"><option value="representation">representation-aware</option><option value="magnitude">magnitude</option><option value="activation">activation</option><option value="random">random</option></select><button id="prune">Prune 20%</button></div>
+<h2>Try it on the training model</h2>
+<canvas id="pad" width="160" height="160"></canvas>
+<div class="row"><button id="padc">Clear</button><span class="big" id="padp">–</span></div>
+<div class="bars" id="padb"></div>
+</section>
+<section>
+<div class="row" style="gap:34px">
+<div><div class="mute">validation accuracy</div><div class="big" id="va">–</div></div>
+<div><div class="mute">validation loss</div><div class="big" id="vl">–</div></div>
+<div><div class="mute">steps this session</div><div class="big" id="st">0</div></div>
+<div><div class="mute">steps / s</div><div class="big" id="sps">–</div></div>
+</div>
+<h2>Learning curve</h2>
+<svg id="cv" width="100%" height="240" viewBox="0 0 760 240"></svg>
+<div class="mute" style="font-size:12px"><span style="color:var(--acc)">■</span> validation accuracy &nbsp; <span style="color:var(--c2)">■</span> train loss (first 400 train images, scaled) — dashed lines mark optimiser changes</div>
+<h2>Live examples (24 fixed validation images)</h2>
+<div class="ex" id="ex"></div>
+<h2>Hidden layer: activations on example 1 &amp; incoming-weight norms</h2>
+<div class="units" id="hu"></div><div style="height:6px"></div><div class="units" id="wn"></div>
+<h2>Events</h2><div id="ev"></div>
+</section></main>
+<script>
+const $=s=>document.querySelector(s),NS="http://www.w3.org/2000/svg";
+const post=(p,b={})=>fetch(p,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(b)}).then(r=>r.json());
+let S=null,lastStep=0,lastT=performance.now();
+function img(c,x){const g=c.getContext("2d"),d=g.createImageData(8,8);for(let k=0;k<64;k++){const v=x[k]*255|0;d.data.set([v,v,v,255],k*4)}g.putImageData(d,0,0)}
+function curve(cv){
+  const svg=$("#cv");svg.innerHTML="";if(cv.length<2)return;
+  const W=760,H=240,L=40,R=10,T=10,B=24,s0=cv[0].step,s1=Math.max(cv[cv.length-1].step,s0+1);
+  const X=s=>L+(s-s0)/(s1-s0)*(W-L-R),Y=v=>T+(1-v)*(H-T-B);
+  const lmax=Math.max(...cv.map(c=>c.train_loss),0.5);
+  for(const v of [0,.25,.5,.75,1]){const l=document.createElementNS(NS,"line");l.setAttribute("x1",L);l.setAttribute("x2",W-R);l.setAttribute("y1",Y(v));l.setAttribute("y2",Y(v));l.setAttribute("stroke","var(--line)");svg.append(l);
+    const t=document.createElementNS(NS,"text");t.setAttribute("x",4);t.setAttribute("y",Y(v)+4);t.textContent=(v*100)+"%";svg.append(t)}
+  const t2=document.createElementNS(NS,"text");t2.setAttribute("x",L);t2.setAttribute("y",H-6);t2.textContent=`step ${s0}`;svg.append(t2);
+  const t3=document.createElementNS(NS,"text");t3.setAttribute("x",W-R-70);t3.setAttribute("y",H-6);t3.textContent=`step ${s1}`;svg.append(t3);
+  for(let i=1;i<cv.length;i++)if(cv[i].opt!==cv[i-1].opt){const l=document.createElementNS(NS,"line");l.setAttribute("x1",X(cv[i].step));l.setAttribute("x2",X(cv[i].step));l.setAttribute("y1",T);l.setAttribute("y2",H-B);l.setAttribute("stroke","var(--mute)");l.setAttribute("stroke-dasharray","3 3");svg.append(l)}
+  const path=(f,col)=>{const p=document.createElementNS(NS,"polyline");p.setAttribute("points",cv.map(c=>`${X(c.step).toFixed(1)},${Y(f(c)).toFixed(1)}`).join(" "));p.setAttribute("fill","none");p.setAttribute("stroke",col);p.setAttribute("stroke-width","2");svg.append(p)};
+  path(c=>c.train_loss/lmax,"var(--c2)");path(c=>c.val_acc,"var(--acc)");
+}
+function render(s){
+  S=s;
+  $("#mk").innerHTML=`<b>continued from</b><span>${s.parent||"fresh init"}</span><b>architecture</b><span>${s.arch.join(" – ")}</span><b>parameters</b><span>${s.params}</span><b>samples seen</b><span>${s.samples}</span><b>forward evals</b><span>${s.forward_evals}</span><b>backward evals</b><span>${s.backward_evals}</span><b>training time</b><span>${s.train_seconds}s</span>`;
+  $("#fo").innerHTML=s.backward_evals===0?`<span class="tag">strictly forward-only this session</span>`:`<span class="tag w">this session used backprop (${s.backward_evals} backward passes) — hybrid</span>`;
+  $("#go").textContent=s.running?"❚❚ Pause":"▶ Start";
+  $("#va").textContent=(s.val_acc*100).toFixed(1)+"%";$("#vl").textContent=s.val_loss.toFixed(3);$("#st").textContent=s.step;
+  const now=performance.now();if(s.running&&now>lastT){$("#sps").textContent=((s.step-lastStep)/((now-lastT)/1000)).toFixed(0)}else if(!s.running)$("#sps").textContent="–";lastStep=s.step;lastT=now;
+  if(document.activeElement!==$("#opt"))$("#opt").value=s.optimiser;
+  curve(s.curve);
+  const ex=$("#ex");if(!ex.children.length)ex.innerHTML=s.examples.map(()=>`<div><canvas width="8" height="8"></canvas><span></span></div>`).join("");
+  s.examples.forEach((e,i)=>{const d=ex.children[i];img(d.firstChild,e.x);d.className=e.pred===e.y?"good":"bad";d.lastChild.textContent=`pred ${e.pred} (${(e.conf*100|0)}%) · true ${e.y}`});
+  const hm=Math.max(1e-6,...s.hidden_example0),wm=Math.max(...s.W0_norms);
+  $("#hu").innerHTML=s.hidden_example0.map((v,i)=>`<span title="unit ${i} activation ${v.toFixed(3)}" style="background:color-mix(in srgb,var(--acc) ${Math.round(v/hm*100)}%,transparent)"></span>`).join("");
+  $("#wn").innerHTML=s.W0_norms.map((v,i)=>`<span title="unit ${i} |w_in| ${v}" style="background:color-mix(in srgb,var(--c2) ${Math.round(v/wm*100)}%,transparent)"></span>`).join("");
+  $("#ev").innerHTML=s.events.slice().reverse().map(e=>`<div>[${e.t}] <b>${e.kind}</b> ${e.msg}</div>`).join("");
+}
+async function poll(){try{render(await (await fetch("/api/train/status")).json())}catch(e){}setTimeout(poll,S&&S.running?500:1500)}
+poll();
+$("#go").onclick=async()=>{await post(S&&S.running?"/api/train/pause":"/api/train/start");poll()};
+$("#apply").onclick=()=>post("/api/train/config",{optimiser:$("#opt").value,lr:+$("#lr").value,batch:+$("#bs").value});
+$("#opt").onchange=$("#apply").onclick;
+$("#save").onclick=async()=>{$("#save").disabled=true;const m=await post("/api/train/save");$("#save").disabled=false;
+  alert(m.error?m.error:`Saved ${m.name}\nfrozen-test accuracy: float ${(m.test_acc_float*100).toFixed(2)}%, int8 ${(m.test_acc_int8*100).toFixed(2)}% (${m.int8_bytes} bytes)\nIt is now the latest finished model and appears in Live inference.`)};
+$("#reload").onclick=()=>post("/api/train/load_latest");
+$("#grow").onclick=()=>post("/api/train/grow",{n:4});
+$("#prune").onclick=()=>post("/api/train/prune",{frac:.2,method:$("#pm").value});
+// drawing pad -> model that is training right now
+const c=$("#pad"),g=c.getContext("2d");let dn=false;
+const clr=()=>{g.fillStyle="#000";g.fillRect(0,0,160,160);$("#padp").textContent="–";$("#padb").innerHTML=""};clr();
+g.lineCap="round";g.lineJoin="round";
+const pos=e=>{const r=c.getBoundingClientRect();return[(e.clientX-r.left)*160/r.width,(e.clientY-r.top)*160/r.height]};
+c.onpointerdown=e=>{dn=true;c.setPointerCapture(e.pointerId);const[a,b]=pos(e);g.beginPath();g.moveTo(a,b)};
+c.onpointermove=e=>{if(!dn)return;const[a,b]=pos(e);g.strokeStyle="#fff";g.lineWidth=15;g.lineTo(a,b);g.stroke()};
+c.onpointerup=async()=>{dn=false;
+  const d=g.getImageData(0,0,160,160).data;let x0=160,y0=160,x1=-1,y1=-1;
+  for(let j=0;j<160;j++)for(let i=0;i<160;i++)if(d[(j*160+i)*4]>40){x0=Math.min(x0,i);y0=Math.min(y0,j);x1=Math.max(x1,i);y1=Math.max(y1,j)}
+  if(x1<0)return;const s=Math.max(x1-x0,y1-y0)*1.25+12,o=document.createElement("canvas");o.width=o.height=8;
+  o.getContext("2d").drawImage(c,(x0+x1)/2-s/2,(y0+y1)/2-s/2,s,s,0,0,8,8);const q=o.getContext("2d").getImageData(0,0,8,8).data;
+  const x=[...Array(64)].map((_,k)=>Math.min(1,q[k*4]/255*1.4));const r=await post("/api/train/predict",{x});
+  $("#padp").textContent=r.pred;$("#padb").innerHTML=r.probs.map((p,i)=>`<div><b>${i}</b><i style="width:${(p*100).toFixed(1)}%"></i><span>${(p*100).toFixed(1)}%</span></div>`).join("")};
+$("#padc").onclick=clr;
+</script></body></html>

@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PROMETHEAN — live mode</title>
+<style>
+:root{--bg:#fbfaf7;--fg:#1d1d1b;--mute:#6b6a65;--line:#dedbd2;--acc:#2f5d8a;--warn:#a4452c;--ok:#3d7a4a}
+@media (prefers-color-scheme:dark){:root{--bg:#161615;--fg:#ecebe6;--mute:#9b9a94;--line:#34332f;--acc:#7fa8d1;--warn:#e08b6f;--ok:#87c095}}
+*{box-sizing:border-box}body{margin:0;font:14px/1.45 system-ui,sans-serif;background:var(--bg);color:var(--fg)}
+header{padding:18px 24px;border-bottom:1px solid var(--line)}h1{font-size:18px;margin:0}header p{margin:4px 0 0;color:var(--mute)}
+a{color:var(--acc)}main{padding:16px 24px;display:grid;grid-template-columns:minmax(260px,320px) 1fr;gap:28px;max-width:1150px}
+@media (max-width:760px){main{grid-template-columns:1fr}}
+h2{font-size:15px;margin:0 0 8px}.mute{color:var(--mute)}
+canvas{border:1px solid var(--line);border-radius:8px;touch-action:none;cursor:crosshair;background:#000;width:280px;height:280px}
+button,select{font:inherit;background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:5px 10px;cursor:pointer}
+.row{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.pred{font-size:64px;font-weight:650;line-height:1;font-variant-numeric:tabular-nums}
+.bar{display:grid;grid-template-columns:18px 1fr 52px;align-items:center;gap:8px;margin:3px 0;font-variant-numeric:tabular-nums}
+.bar div{height:14px;border-radius:3px;background:var(--acc);min-width:1px}.bar.top div{background:var(--ok)}
+.units{display:grid;grid-template-columns:repeat(auto-fill,minmax(22px,1fr));gap:3px;max-width:560px}
+.units span{height:22px;border-radius:3px;border:1px solid var(--line)}
+.pix{display:grid;grid-template-columns:repeat(8,14px);gap:1px;margin-top:6px}.pix span{height:14px}
+.tag{font-size:11px;padding:1px 6px;border-radius:4px;border:1px solid var(--ok);color:var(--ok)}
+table{border-collapse:collapse;font-variant-numeric:tabular-nums}td,th{padding:3px 8px;border-bottom:1px solid var(--line);text-align:left}th{color:var(--mute);font-weight:500}
+</style></head><body>
+<header><h1>PROMETHEAN — live mode <span class="tag">computed live on trained weights</span></h1>
+<p>Draw a digit (or stream frozen test images). Each stroke is downsampled to the 8×8 input the models were trained on and run through an exported int8 checkpoint by <code>dashboard/server.py</code>. <a href="index.html">← research dashboard</a> · <a href="train.html">Live training →</a></p></header>
+<main>
+<section>
+<h2>Input</h2>
+<canvas id="c" width="280" height="280"></canvas>
+<div class="row"><button id="clear">Clear</button><button id="sample">Random test image</button><button id="stream">▶ Stream test set</button></div>
+<div class="mute">Model sees (8×8):</div><div class="pix" id="pix"></div>
+<h2 style="margin-top:18px">Model</h2>
+<select id="model" style="max-width:100%"></select>
+<div id="minfo" class="mute" style="margin-top:6px"></div>
+</section>
+<section>
+<div style="display:flex;gap:28px;align-items:flex-start;flex-wrap:wrap">
+<div><h2>Prediction</h2><div class="pred" id="pred">–</div><div class="mute" id="lat"></div><div id="truth" class="mute"></div></div>
+<div style="flex:1;min-width:260px"><h2>Class probabilities</h2><div id="bars"></div></div>
+</div>
+<h2 style="margin-top:18px">Hidden-unit activations</h2><div class="units" id="units"></div>
+<h2 style="margin-top:18px">Stream statistics</h2><table id="stats"><tr><th>seen</th><th>correct</th><th>running accuracy</th></tr><tr><td id="sN">0</td><td id="sC">0</td><td id="sA">–</td></tr></table>
+</section></main>
+<script>
+const $=s=>document.querySelector(s),c=$("#c"),g=c.getContext("2d");
+let x=new Array(64).fill(0),drawing=false,busy=false,streaming=null,truth=null,sN=0,sC=0;
+function clearC(){g.fillStyle="#000";g.fillRect(0,0,280,280);x.fill(0);truth=null;render8();}
+clearC();
+g.lineCap="round";g.lineJoin="round";
+function pos(e){const r=c.getBoundingClientRect();return[(e.clientX-r.left)*280/r.width,(e.clientY-r.top)*280/r.height]}
+c.onpointerdown=e=>{drawing=true;truth=null;c.setPointerCapture(e.pointerId);const[a,b]=pos(e);g.beginPath();g.moveTo(a,b)};
+c.onpointermove=e=>{if(!drawing)return;const[a,b]=pos(e);g.strokeStyle="#fff";g.lineWidth=26;g.lineTo(a,b);g.stroke();sampleCanvas();};
+c.onpointerup=()=>{drawing=false;sampleCanvas()};
+function sampleCanvas(){ // bounding-box crop + centre, like sklearn digits, then 8x8 average
+  const d=g.getImageData(0,0,280,280).data;let x0=280,y0=280,x1=-1,y1=-1;
+  for(let j=0;j<280;j+=2)for(let i=0;i<280;i+=2)if(d[(j*280+i)*4]>40){x0=Math.min(x0,i);y0=Math.min(y0,j);x1=Math.max(x1,i);y1=Math.max(y1,j)}
+  if(x1<0){x.fill(0);render8();return}
+  const s=Math.max(x1-x0,y1-y0)*1.25+20,cx=(x0+x1)/2,cy=(y0+y1)/2,o=document.createElement("canvas");o.width=o.height=8;
+  const og=o.getContext("2d");og.imageSmoothingQuality="high";og.drawImage(c,cx-s/2,cy-s/2,s,s,0,0,8,8);
+  const q=og.getImageData(0,0,8,8).data;for(let k=0;k<64;k++)x[k]=Math.min(1,q[k*4]/255*1.4);render8();predict();
+}
+function render8(){$("#pix").innerHTML=x.map(v=>`<span style="background:rgb(${v*255|0},${v*255|0},${v*255|0})"></span>`).join("")}
+function show8(v){g.fillStyle="#000";g.fillRect(0,0,280,280);for(let k=0;k<64;k++){const t=v[k]*255|0;g.fillStyle=`rgb(${t},${t},${t})`;g.fillRect((k%8)*35,(k/8|0)*35,35,35)}}
+async function predict(){
+  if(busy)return;busy=true;
+  try{const r=await fetch("/api/predict",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({model:$("#model").value,x})});
+    const j=await r.json();if(j.error)throw j.error;
+    $("#pred").textContent=j.pred;$("#lat").textContent=`inference ${j.latency_ms.toFixed(3)} ms (server, NumPy)`;
+    $("#truth").innerHTML=truth===null?"":`true label: <b>${truth}</b> ${truth===j.pred?"✓":"✗"}`;
+    const m=Math.max(...j.probs);
+    $("#bars").innerHTML=j.probs.map((p,i)=>`<div class="bar ${p===m?"top":""}"><b>${i}</b><div style="width:${(p*100).toFixed(1)}%"></div><span>${(p*100).toFixed(1)}%</span></div>`).join("");
+    const h=j.hidden[0]||[],hm=Math.max(1e-6,...h);
+    $("#units").innerHTML=h.map((v,i)=>`<span title="unit ${i}: ${v.toFixed(3)}" style="background:color-mix(in srgb,var(--acc) ${Math.round(v/hm*100)}%,transparent)"></span>`).join("");
+    return j;
+  }catch(e){$("#lat").textContent="error: "+e}finally{busy=false}
+}
+async function sample(i){const j=await (await fetch("/api/sample"+(i!==undefined?"?i="+i:""))).json();x=j.x;truth=j.y;show8(x);render8();return j}
+$("#clear").onclick=clearC;$("#sample").onclick=async()=>{await sample();predict()};
+$("#stream").onclick=()=>{
+  if(streaming){clearInterval(streaming);streaming=null;$("#stream").textContent="▶ Stream test set";return}
+  $("#stream").textContent="■ Stop";let i=0;sN=sC=0;
+  streaming=setInterval(async()=>{if(busy)return;await sample(i++);const j=await predict();if(!j)return;sN++;if(j.pred===truth)sC++;
+    $("#sN").textContent=sN;$("#sC").textContent=sC;$("#sA").textContent=(sC/sN*100).toFixed(1)+"%";},250);
+};
+fetch("/api/models").then(r=>r.json()).then(ms=>{
+  $("#model").innerHTML=ms.map(m=>`<option value="${m.name}">${m.name} — ${(m.test_acc*100).toFixed(1)}%</option>`).join("");
+  const info=()=>{const m=ms.find(m=>m.name===$("#model").value);$("#minfo").innerHTML=`${m.arch.join("–")} · ${m.format} · ${(m.bytes/1024).toFixed(1)} KB · ${m.trainer}<br>frozen-test accuracy ${(m.test_acc*100).toFixed(2)}%`;if(x.some(v=>v>0))predict()};
+  $("#model").onchange=info;info();
+});
+</script></body></html>

@@ -1,0 +1,34 @@
+[run ] stage 0 stage0_evidence: C:\Users\kai99\New folder (3)\PROMETHEAN-Antigravity-Prompt\scripts\stage0_evidence.py --seeds 1
+[completed] stage0_evidence in 14s
+[run ] stage 1 mvp_nodepert: C:\Users\kai99\New folder (3)\PROMETHEAN-Antigravity-Prompt\experiments\reference\mvp_digits.py --seeds 5
+[completed] mvp_nodepert in 103s
+[run ] stage 1 mvp_dust: C:\Users\kai99\New folder (3)\PROMETHEAN-Antigravity-Prompt\experiments\reference\mvp_digits.py --seeds 5 --optimizer dust
+[completed] mvp_dust in 73s
+[run ] stage 1 platos_key_h5: C:\Users\kai99\New folder (3)\PROMETHEAN-Antigravity-Prompt\experiments\transplantation\h5_platos_key.py --seeds 5
+[completed] platos_key_h5 in 81s
+[run ] stage 2 platospace_bank: C:\Users\kai99\New folder (3)\PROMETHEAN-Antigravity-Prompt\experiments\alignment\platospace_bank.py --seeds 8
+[completed] platospace_bank in 24s
+[run ] stage 3 h1_infogap: C:\Users\kai99\New folder (3)\PROMETHEAN-Antigravity-Prompt\experiments\alignment\h1_infogap.py --seeds 5
+[completed] h1_infogap in 65s
+[run ] stage 3 graft_bridges: C:\Users\kai99\New folder (3)\PROMETHEAN-Antigravity-Prompt\experiments\alignment\graft_bridges.py --seeds 5
+[completed] graft_bridges in 40s
+[run ] stage 4 abj_table: C:\Users\kai99\New folder (3)\PROMETHEAN-Antigravity-Prompt\experiments\ablations\abj_table.py --seeds 5
+[completed] abj_table in 138s
+[run ] stage 5 h2_nondiff: C:\Users\kai99\New folder (3)\PROMETHEAN-Antigravity-Prompt\experiments\dust\h2_nondiff.py --seeds 5
+[completed] h2_nondiff in 415s
+[run ] stage 5 recursion_dynamics: C:\Users\kai99\New folder (3)\PROMETHEAN-Antigravity-Prompt\experiments\dust\recursion_dynamics.py --seeds 5
+[completed] recursion_dynamics in 1180s
+[run ] stage 6 h3_h10_structural: C:\Users\kai99\New folder (3)\PROMETHEAN-Antigravity-Prompt\experiments\ablations\h3_h10_structural.py --seeds 5
+[failed] h3_h10_structural in 0s
+[run ] stage 6 h4_paired: C:\Users\kai99\New folder (3)\PROMETHEAN-Antigravity-Prompt\experiments\compression\h4_paired_pruning.py --seeds 5
+[failed] h4_paired in 0s
+[run ] stage 7 h7_continual: C:\Users\kai99\New folder (3)\PROMETHEAN-Antigravity-Prompt\experiments\continual\h7_continual.py --seeds 5
+[failed] h7_continual in 0s
+[run ] stage 8 h6_crossmodal: C:\Users\kai99\New folder (3)\PROMETHEAN-Antigravity-Prompt\experiments\multimodal\h6_crossmodal.py --seeds 5
+[failed] h6_crossmodal in 0s
+[run ] stage 8 h9_multiteacher: C:\Users\kai99\New folder (3)\PROMETHEAN-Antigravity-Prompt\experiments\compression\h9_multiteacher.py --seeds 8
+[failed] h9_multiteacher in 0s
+[run ] stage 10 h8_imagination: C:\Users\kai99\New folder (3)\PROMETHEAN-Antigravity-Prompt\experiments\continual\h8_imagination.py --seeds 5
+[failed] h8_imagination in 0s
+[run ] stage 10 estimator_protocols: C:\Users\kai99\New folder (3)\PROMETHEAN-Antigravity-Prompt\experiments\dust\estimator_protocols.py --seeds 5
+[failed] estimator_protocols in 0s

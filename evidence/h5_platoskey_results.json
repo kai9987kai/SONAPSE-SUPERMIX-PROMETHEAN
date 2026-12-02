@@ -1,0 +1,615 @@
+{
+ "manifest": {
+  "experiment_id": "promfull_h5_platoskey_0197e685eb53",
+  "project_id": "PROMETHEAN-full",
+  "programme": "shared",
+  "repository_url": "local:PROMETHEAN-Antigravity-Prompt",
+  "protocol": "h5_platos_key",
+  "architecture_identity": "promethean_numpy_mlp_regions",
+  "dataset_identity": "sklearn.load_digits",
+  "training_config": {
+   "seeds": 5
+  },
+  "random_seed": null,
+  "runtime_tier": "pilot",
+  "hardware_info": {
+   "platform": "Windows-11-10.0.28120-SP0",
+   "python": "3.12.10"
+  },
+  "dependency_versions": {
+   "numpy": "2.4.3"
+  },
+  "status": "completed",
+  "evaluation_metrics": {
+   "B_alone_unseen": 0.0,
+   "B_alone_all": 0.6816666666666666,
+   "P1_pca32_lsq_unseen": 0.7271028037383178,
+   "P1_pca32_lsq_all": 0.8883333333333333,
+   "P1_pca32_lsq_scale": 1.1086549779239199,
+   "P1_pca32_normratio_unseen": 0.7158878504672896,
+   "P1_pca32_normratio_all": 0.8855555555555554,
+   "P1_pca32_normratio_scale": 1.1879816005005788,
+   "P1_published_unseen": 0.714018691588785,
+   "P1_published_all": 0.8855555555555554,
+   "P1_published_scale": 1.1903950344197107,
+   "P1_random_orthogonal_unseen": 0.14766355140186915,
+   "P1_random_orthogonal_all": 0.11722222222222223,
+   "P1_random_orthogonal_scale": 1.1903950344197107,
+   "P1_shuffled_anchors_unseen": 0.16261682242990655,
+   "P1_shuffled_anchors_all": 0.09277777777777778,
+   "P1_shuffled_anchors_scale": 1.1903950344197107,
+   "P1_selfswap_published_all": 0.9494444444444443,
+   "H5_head_transplant_unseen": 0.7177570093457943,
+   "H5_head_transplant_all": 0.8877777777777777,
+   "H5_head_transplant_known": 0.9596837944664032,
+   "H5_head_random_transplant_unseen": 0.16822429906542055,
+   "H5_head_random_transplant_all": 0.12555555555555556,
+   "H5_head_random_transplant_known": 0.1075098814229249,
+   "H5_head_self_unseen": 0.0,
+   "H5_head_self_all": 0.6816666666666666,
+   "H5_head_self_known": 0.9699604743083003,
+   "H5_head_donor_direct_unseen": 0.8934579439252335,
+   "H5_head_donor_direct_all": 0.9416666666666667,
+   "H5_head_donor_direct_known": 0.9620553359683793,
+   "H5_full_transplant_unseen": 0.7401869158878505,
+   "H5_full_transplant_all": 0.8927777777777777,
+   "H5_full_transplant_known": 0.9573122529644269,
+   "H5_full_random_transplant_unseen": 0.16074766355140185,
+   "H5_full_random_transplant_all": 0.1238888888888889,
+   "H5_full_random_transplant_known": 0.108300395256917,
+   "H5_full_self_unseen": 0.0,
+   "H5_full_self_all": 0.6794444444444446,
+   "H5_full_self_known": 0.9667984189723319,
+   "H5_full_donor_direct_unseen": 0.9140186915887851,
+   "H5_full_donor_direct_all": 0.9483333333333333,
+   "H5_full_donor_direct_known": 0.9628458498023715,
+   "DIFF_H5_head_transplant_minus_random_transplant_unseen": 0.5495327102803738,
+   "DIFF_H5_head_transplant_minus_self_unseen": 0.7177570093457943,
+   "DIFF_H5_head_transplant_minus_donor_direct_unseen": -0.17570093457943928,
+   "DIFF_H5_full_transplant_minus_random_transplant_unseen": 0.5794392523364486,
+   "DIFF_H5_full_transplant_minus_self_unseen": 0.7401869158878505,
+   "DIFF_H5_full_transplant_minus_donor_direct_unseen": -0.1738317757009346,
+   "DIFF_P1_published_minus_pca32_lsq_unseen": -0.013084112149532711,
+   "DIFF_P1_published_minus_pca32_normratio_unseen": -0.0018691588785046732
+  },
+  "statistical_results": {
+   "B_alone_unseen": {
+    "mean": 0.0,
+    "std": 0.0,
+    "ci95_halfwidth": 0.0,
+    "n": 5
+   },
+   "B_alone_all": {
+    "mean": 0.6816666666666666,
+    "std": 0.0015214515486254559,
+    "ci95_halfwidth": 0.0013336110821819476,
+    "n": 5
+   },
+   "P1_pca32_lsq_unseen": {
+    "mean": 0.7271028037383178,
+    "std": 0.0232708403700724,
+    "ci95_halfwidth": 0.020397790936723073,
+    "n": 5
+   },
+   "P1_pca32_lsq_all": {
+    "mean": 0.8883333333333333,
+    "std": 0.00989918315622527,
+    "ci95_halfwidth": 0.008677016611943924,
+    "n": 5
+   },
+   "P1_pca32_lsq_scale": {
+    "mean": 1.1086549779239199,
+    "std": 0.015160692950971052,
+    "ci95_halfwidth": 0.013288933289554277,
+    "n": 5
+   },
+   "P1_pca32_normratio_unseen": {
+    "mean": 0.7158878504672896,
+    "std": 0.02250765341830336,
+    "ci95_halfwidth": 0.01972882807847407,
+    "n": 5
+   },
+   "P1_pca32_normratio_all": {
+    "mean": 0.8855555555555554,
+    "std": 0.01009216784699165,
+    "ci95_halfwidth": 0.00884617515171472,
+    "n": 5
+   },
+   "P1_pca32_normratio_scale": {
+    "mean": 1.1879816005005788,
+    "std": 0.01521323883249233,
+    "ci95_halfwidth": 0.013334991785457814,
+    "n": 5
+   },
+   "P1_published_unseen": {
+    "mean": 0.714018691588785,
+    "std": 0.027724106493815563,
+    "ci95_halfwidth": 0.02430125080036106,
+    "n": 5
+   },
+   "P1_published_all": {
+    "mean": 0.8855555555555554,
+    "std": 0.011686491093312578,
+    "ci95_halfwidth": 0.010243661093212363,
+    "n": 5
+   },
+   "P1_published_scale": {
+    "mean": 1.1903950344197107,
+    "std": 0.014733772716393645,
+    "ci95_halfwidth": 0.012914721204684064,
+    "n": 5
+   },
+   "P1_random_orthogonal_unseen": {
+    "mean": 0.14766355140186915,
+    "std": 0.056617313012564334,
+    "ci95_halfwidth": 0.04962726295499508,
+    "n": 5
+   },
+   "P1_random_orthogonal_all": {
+    "mean": 0.11722222222222223,
+    "std": 0.04017707718169899,
+    "ci95_halfwidth": 0.03521676088048956,
+    "n": 5
+   },
+   "P1_random_orthogonal_scale": {
+    "mean": 1.1903950344197107,
+    "std": 0.014733772716393645,
+    "ci95_halfwidth": 0.012914721204684064,
+    "n": 5
+   },
+   "P1_shuffled_anchors_unseen": {
+    "mean": 0.16261682242990655,
+    "std": 0.09147427516442733,
+    "ci95_halfwidth": 0.08018073740439066,
+    "n": 5
+   },
+   "P1_shuffled_anchors_all": {
+    "mean": 0.09277777777777778,
+    "std": 0.055749660908009334,
+    "ci95_halfwidth": 0.04886673235304564,
+    "n": 5
+   },
+   "P1_shuffled_anchors_scale": {
+    "mean": 1.1903950344197107,
+    "std": 0.014733772716393645,
+    "ci95_halfwidth": 0.012914721204684064,
+    "n": 5
+   },
+   "P1_selfswap_published_all": {
+    "mean": 0.9494444444444443,
+    "std": 0.0036217791140014588,
+    "ci95_halfwidth": 0.003174629364971319,
+    "n": 5
+   },
+   "H5_head_transplant_unseen": {
+    "mean": 0.7177570093457943,
+    "std": 0.037031051880670934,
+    "ci95_halfwidth": 0.03245914811913264,
+    "n": 5
+   },
+   "H5_head_transplant_all": {
+    "mean": 0.8877777777777777,
+    "std": 0.013408353762385753,
+    "ci95_halfwidth": 0.011752940267791365,
+    "n": 5
+   },
+   "H5_head_transplant_known": {
+    "mean": 0.9596837944664032,
+    "std": 0.009013244467186855,
+    "ci95_halfwidth": 0.007900457111969843,
+    "n": 5
+   },
+   "H5_head_random_transplant_unseen": {
+    "mean": 0.16822429906542055,
+    "std": 0.04811042121956542,
+    "ci95_halfwidth": 0.042170643531053875,
+    "n": 5
+   },
+   "H5_head_random_transplant_all": {
+    "mean": 0.12555555555555556,
+    "std": 0.04340805523470568,
+    "ci95_halfwidth": 0.038048838012140054,
+    "n": 5
+   },
+   "H5_head_random_transplant_known": {
+    "mean": 0.1075098814229249,
+    "std": 0.06791061373886018,
+    "ci95_halfwidth": 0.059526277495818423,
+    "n": 5
+   },
+   "H5_head_self_unseen": {
+    "mean": 0.0,
+    "std": 0.0,
+    "ci95_halfwidth": 0.0,
+    "n": 5
+   },
+   "H5_head_self_all": {
+    "mean": 0.6816666666666666,
+    "std": 0.0015214515486254559,
+    "ci95_halfwidth": 0.0013336110821819476,
+    "n": 5
+   },
+   "H5_head_self_known": {
+    "mean": 0.9699604743083003,
+    "std": 0.002164911294486871,
+    "ci95_halfwidth": 0.001897628417334046,
+    "n": 5
+   },
+   "H5_head_donor_direct_unseen": {
+    "mean": 0.8934579439252335,
+    "std": 0.027724106493815567,
+    "ci95_halfwidth": 0.024301250800361062,
+    "n": 5
+   },
+   "H5_head_donor_direct_all": {
+    "mean": 0.9416666666666667,
+    "std": 0.009820927516479831,
+    "ci95_halfwidth": 0.008608422519347259,
+    "n": 5
+   },
+   "H5_head_donor_direct_known": {
+    "mean": 0.9620553359683793,
+    "std": 0.005302928009880893,
+    "ci95_halfwidth": 0.00464822134387349,
+    "n": 5
+   },
+   "H5_full_transplant_unseen": {
+    "mean": 0.7401869158878505,
+    "std": 0.038192180825612244,
+    "ci95_halfwidth": 0.033476922513732944,
+    "n": 5
+   },
+   "H5_full_transplant_all": {
+    "mean": 0.8927777777777777,
+    "std": 0.01171945728318278,
+    "ci95_halfwidth": 0.010272557232683865,
+    "n": 5
+   },
+   "H5_full_transplant_known": {
+    "mean": 0.9573122529644269,
+    "std": 0.005862607499680374,
+    "ci95_halfwidth": 0.0051388020467166735,
+    "n": 5
+   },
+   "H5_full_random_transplant_unseen": {
+    "mean": 0.16074766355140185,
+    "std": 0.07941175994859065,
+    "ci95_halfwidth": 0.069607476635514,
+    "n": 5
+   },
+   "H5_full_random_transplant_all": {
+    "mean": 0.1238888888888889,
+    "std": 0.0384197897822669,
+    "ci95_halfwidth": 0.03367643056068505,
+    "n": 5
+   },
+   "H5_full_random_transplant_known": {
+    "mean": 0.108300395256917,
+    "std": 0.058865420367214115,
+    "ci95_halfwidth": 0.05159781593435502,
+    "n": 5
+   },
+   "H5_full_self_unseen": {
+    "mean": 0.0,
+    "std": 0.0,
+    "ci95_halfwidth": 0.0,
+    "n": 5
+   },
+   "H5_full_self_all": {
+    "mean": 0.6794444444444446,
+    "std": 0.004212708580028624,
+    "ci95_halfwidth": 0.003692601879701521,
+    "n": 5
+   },
+   "H5_full_self_known": {
+    "mean": 0.9667984189723319,
+    "std": 0.005994367939961691,
+    "ci95_halfwidth": 0.00525429516479269,
+    "n": 5
+   },
+   "H5_full_donor_direct_unseen": {
+    "mean": 0.9140186915887851,
+    "std": 0.010237804813180675,
+    "ci95_halfwidth": 0.008973831581037437,
+    "n": 5
+   },
+   "H5_full_donor_direct_all": {
+    "mean": 0.9483333333333333,
+    "std": 0.004212708580028624,
+    "ci95_halfwidth": 0.003692601879701521,
+    "n": 5
+   },
+   "H5_full_donor_direct_known": {
+    "mean": 0.9628458498023715,
+    "std": 0.003535285339920596,
+    "ci95_halfwidth": 0.003098814229248994,
+    "n": 5
+   },
+   "DIFF_H5_head_transplant_minus_random_transplant_unseen": {
+    "mean": 0.5495327102803738,
+    "std": 0.06848624658153743,
+    "ci95_halfwidth": 0.06003084192901107,
+    "n": 5,
+    "n_positive": 5
+   },
+   "DIFF_H5_head_transplant_minus_self_unseen": {
+    "mean": 0.7177570093457943,
+    "std": 0.037031051880670934,
+    "ci95_halfwidth": 0.03245914811913264,
+    "n": 5,
+    "n_positive": 5
+   },
+   "DIFF_H5_head_transplant_minus_donor_direct_unseen": {
+    "mean": -0.17570093457943928,
+    "std": 0.032643456442192485,
+    "ci95_halfwidth": 0.028613251149115962,
+    "n": 5,
+    "n_positive": 0
+   },
+   "DIFF_H5_full_transplant_minus_random_transplant_unseen": {
+    "mean": 0.5794392523364486,
+    "std": 0.08841536415151637,
+    "ci95_halfwidth": 0.07749948368328993,
+    "n": 5,
+    "n_positive": 5
+   },
+   "DIFF_H5_full_transplant_minus_self_unseen": {
+    "mean": 0.7401869158878505,
+    "std": 0.038192180825612244,
+    "ci95_halfwidth": 0.033476922513732944,
+    "n": 5,
+    "n_positive": 5
+   },
+   "DIFF_H5_full_transplant_minus_donor_direct_unseen": {
+    "mean": -0.1738317757009346,
+    "std": 0.04105772455418467,
+    "ci95_halfwidth": 0.03598868233701071,
+    "n": 5,
+    "n_positive": 0
+   },
+   "DIFF_P1_published_minus_pca32_lsq_unseen": {
+    "mean": -0.013084112149532711,
+    "std": 0.010655845094384468,
+    "ci95_halfwidth": 0.009340260043590523,
+    "n": 5,
+    "n_positive": 0
+   },
+   "DIFF_P1_published_minus_pca32_normratio_unseen": {
+    "mean": -0.0018691588785046732,
+    "std": 0.007819252584430614,
+    "ci95_halfwidth": 0.006853877082314884,
+    "n": 5,
+    "n_positive": 1
+   }
+  },
+  "wall_clock_seconds": 69.6835720539093,
+  "known_limitations": [
+   "Toy MLPs on 8x8 digits, not LLM factual recall",
+   "Teachers backprop-pretrained; consolidation strictly forward-only (Dust ref)",
+   "Published scale orientation inferred (||Z~B||/||Z~A||)"
+  ],
+  "evidence_quality": "reproducible_experiment"
+ },
+ "per_seed": {
+  "0": {
+   "B_alone_unseen": 0.0,
+   "B_alone_all": 0.6833333333333333,
+   "P1_pca32_lsq_unseen": 0.719626168224299,
+   "P1_pca32_lsq_all": 0.8833333333333333,
+   "P1_pca32_lsq_scale": 1.1133802424752242,
+   "P1_pca32_normratio_unseen": 0.7009345794392523,
+   "P1_pca32_normratio_all": 0.8777777777777778,
+   "P1_pca32_normratio_scale": 1.193714513705504,
+   "P1_published_unseen": 0.7009345794392523,
+   "P1_published_all": 0.8777777777777778,
+   "P1_published_scale": 1.196281598729051,
+   "P1_random_orthogonal_unseen": 0.14018691588785046,
+   "P1_random_orthogonal_all": 0.08888888888888889,
+   "P1_random_orthogonal_scale": 1.196281598729051,
+   "P1_shuffled_anchors_unseen": 0.07476635514018691,
+   "P1_shuffled_anchors_all": 0.06666666666666667,
+   "P1_shuffled_anchors_scale": 1.196281598729051,
+   "P1_selfswap_published_all": 0.9444444444444444,
+   "H5_head_transplant_unseen": 0.7383177570093458,
+   "H5_head_transplant_all": 0.8944444444444445,
+   "H5_head_transplant_known": 0.9604743083003953,
+   "H5_head_random_transplant_unseen": 0.18691588785046728,
+   "H5_head_random_transplant_all": 0.09722222222222222,
+   "H5_head_random_transplant_known": 0.05928853754940711,
+   "H5_head_self_unseen": 0.0,
+   "H5_head_self_all": 0.6833333333333333,
+   "H5_head_self_known": 0.9723320158102767,
+   "H5_head_donor_direct_unseen": 0.897196261682243,
+   "H5_head_donor_direct_all": 0.9388888888888889,
+   "H5_head_donor_direct_known": 0.9565217391304348,
+   "H5_full_transplant_unseen": 0.7663551401869159,
+   "H5_full_transplant_all": 0.9,
+   "H5_full_transplant_known": 0.9565217391304348,
+   "H5_full_random_transplant_unseen": 0.17757009345794392,
+   "H5_full_random_transplant_all": 0.1111111111111111,
+   "H5_full_random_transplant_known": 0.08300395256916997,
+   "H5_full_self_unseen": 0.0,
+   "H5_full_self_all": 0.6805555555555556,
+   "H5_full_self_known": 0.9683794466403162,
+   "H5_full_donor_direct_unseen": 0.897196261682243,
+   "H5_full_donor_direct_all": 0.9416666666666667,
+   "H5_full_donor_direct_known": 0.9604743083003953
+  },
+  "1": {
+   "B_alone_unseen": 0.0,
+   "B_alone_all": 0.6833333333333333,
+   "P1_pca32_lsq_unseen": 0.7663551401869159,
+   "P1_pca32_lsq_all": 0.9055555555555556,
+   "P1_pca32_lsq_scale": 1.1127143923042382,
+   "P1_pca32_normratio_unseen": 0.7476635514018691,
+   "P1_pca32_normratio_all": 0.9027777777777778,
+   "P1_pca32_normratio_scale": 1.1932772527049915,
+   "P1_published_unseen": 0.7570093457943925,
+   "P1_published_all": 0.9055555555555556,
+   "P1_published_scale": 1.1951797231835894,
+   "P1_random_orthogonal_unseen": 0.09345794392523364,
+   "P1_random_orthogonal_all": 0.1,
+   "P1_random_orthogonal_scale": 1.1951797231835894,
+   "P1_shuffled_anchors_unseen": 0.14018691588785046,
+   "P1_shuffled_anchors_all": 0.05,
+   "P1_shuffled_anchors_scale": 1.1951797231835894,
+   "P1_selfswap_published_all": 0.9472222222222222,
+   "H5_head_transplant_unseen": 0.7663551401869159,
+   "H5_head_transplant_all": 0.9083333333333333,
+   "H5_head_transplant_known": 0.9683794466403162,
+   "H5_head_random_transplant_unseen": 0.12149532710280374,
+   "H5_head_random_transplant_all": 0.11666666666666667,
+   "H5_head_random_transplant_known": 0.11462450592885376,
+   "H5_head_self_unseen": 0.0,
+   "H5_head_self_all": 0.6833333333333333,
+   "H5_head_self_known": 0.9723320158102767,
+   "H5_head_donor_direct_unseen": 0.9252336448598131,
+   "H5_head_donor_direct_all": 0.9555555555555556,
+   "H5_head_donor_direct_known": 0.9683794466403162,
+   "H5_full_transplant_unseen": 0.7663551401869159,
+   "H5_full_transplant_all": 0.9055555555555556,
+   "H5_full_transplant_known": 0.9644268774703557,
+   "H5_full_random_transplant_unseen": 0.09345794392523364,
+   "H5_full_random_transplant_all": 0.10555555555555556,
+   "H5_full_random_transplant_known": 0.11067193675889328,
+   "H5_full_self_unseen": 0.0,
+   "H5_full_self_all": 0.6805555555555556,
+   "H5_full_self_known": 0.9683794466403162,
+   "H5_full_donor_direct_unseen": 0.9252336448598131,
+   "H5_full_donor_direct_all": 0.95,
+   "H5_full_donor_direct_known": 0.9604743083003953
+  },
+  "2": {
+   "B_alone_unseen": 0.0,
+   "B_alone_all": 0.6805555555555556,
+   "P1_pca32_lsq_unseen": 0.7102803738317757,
+   "P1_pca32_lsq_all": 0.8861111111111111,
+   "P1_pca32_lsq_scale": 1.1292169288453162,
+   "P1_pca32_normratio_unseen": 0.6915887850467289,
+   "P1_pca32_normratio_all": 0.8805555555555555,
+   "P1_pca32_normratio_scale": 1.20725674318582,
+   "P1_published_unseen": 0.6822429906542056,
+   "P1_published_all": 0.8805555555555555,
+   "P1_published_scale": 1.2091630263567827,
+   "P1_random_orthogonal_unseen": 0.19626168224299065,
+   "P1_random_orthogonal_all": 0.07777777777777778,
+   "P1_random_orthogonal_scale": 1.2091630263567827,
+   "P1_shuffled_anchors_unseen": 0.205607476635514,
+   "P1_shuffled_anchors_all": 0.18888888888888888,
+   "P1_shuffled_anchors_scale": 1.2091630263567827,
+   "P1_selfswap_published_all": 0.95,
+   "H5_head_transplant_unseen": 0.6728971962616822,
+   "H5_head_transplant_all": 0.8777777777777778,
+   "H5_head_transplant_known": 0.9644268774703557,
+   "H5_head_random_transplant_unseen": 0.205607476635514,
+   "H5_head_random_transplant_all": 0.075,
+   "H5_head_random_transplant_known": 0.019762845849802372,
+   "H5_head_self_unseen": 0.0,
+   "H5_head_self_all": 0.6805555555555556,
+   "H5_head_self_known": 0.9683794466403162,
+   "H5_head_donor_direct_unseen": 0.9065420560747663,
+   "H5_head_donor_direct_all": 0.9472222222222222,
+   "H5_head_donor_direct_known": 0.9644268774703557,
+   "H5_full_transplant_unseen": 0.6822429906542056,
+   "H5_full_transplant_all": 0.875,
+   "H5_full_transplant_known": 0.9565217391304348,
+   "H5_full_random_transplant_unseen": 0.21495327102803738,
+   "H5_full_random_transplant_all": 0.08055555555555556,
+   "H5_full_random_transplant_known": 0.023715415019762844,
+   "H5_full_self_unseen": 0.0,
+   "H5_full_self_all": 0.6805555555555556,
+   "H5_full_self_known": 0.9683794466403162,
+   "H5_full_donor_direct_unseen": 0.9158878504672897,
+   "H5_full_donor_direct_all": 0.9527777777777777,
+   "H5_full_donor_direct_known": 0.9683794466403162
+  },
+  "3": {
+   "B_alone_unseen": 0.0,
+   "B_alone_all": 0.6805555555555556,
+   "P1_pca32_lsq_unseen": 0.7289719626168224,
+   "P1_pca32_lsq_all": 0.8805555555555555,
+   "P1_pca32_lsq_scale": 1.0976676706794826,
+   "P1_pca32_normratio_unseen": 0.7289719626168224,
+   "P1_pca32_normratio_all": 0.8805555555555555,
+   "P1_pca32_normratio_scale": 1.1769632576323823,
+   "P1_published_unseen": 0.719626168224299,
+   "P1_published_all": 0.8777777777777778,
+   "P1_published_scale": 1.17922641551638,
+   "P1_random_orthogonal_unseen": 0.21495327102803738,
+   "P1_random_orthogonal_all": 0.16944444444444445,
+   "P1_random_orthogonal_scale": 1.17922641551638,
+   "P1_shuffled_anchors_unseen": 0.09345794392523364,
+   "P1_shuffled_anchors_all": 0.06666666666666667,
+   "P1_shuffled_anchors_scale": 1.17922641551638,
+   "P1_selfswap_published_all": 0.9527777777777777,
+   "H5_head_transplant_unseen": 0.719626168224299,
+   "H5_head_transplant_all": 0.8777777777777778,
+   "H5_head_transplant_known": 0.9446640316205533,
+   "H5_head_random_transplant_unseen": 0.21495327102803738,
+   "H5_head_random_transplant_all": 0.18055555555555555,
+   "H5_head_random_transplant_known": 0.16600790513833993,
+   "H5_head_self_unseen": 0.0,
+   "H5_head_self_all": 0.6805555555555556,
+   "H5_head_self_known": 0.9683794466403162,
+   "H5_head_donor_direct_unseen": 0.8878504672897196,
+   "H5_head_donor_direct_all": 0.9361111111111111,
+   "H5_head_donor_direct_known": 0.9565217391304348,
+   "H5_full_transplant_unseen": 0.7663551401869159,
+   "H5_full_transplant_all": 0.8944444444444445,
+   "H5_full_transplant_known": 0.9486166007905138,
+   "H5_full_random_transplant_unseen": 0.2523364485981308,
+   "H5_full_random_transplant_all": 0.18055555555555555,
+   "H5_full_random_transplant_known": 0.15019762845849802,
+   "H5_full_self_unseen": 0.0,
+   "H5_full_self_all": 0.6722222222222223,
+   "H5_full_self_known": 0.9565217391304348,
+   "H5_full_donor_direct_unseen": 0.9158878504672897,
+   "H5_full_donor_direct_all": 0.9472222222222222,
+   "H5_full_donor_direct_known": 0.9604743083003953
+  },
+  "4": {
+   "B_alone_unseen": 0.0,
+   "B_alone_all": 0.6805555555555556,
+   "P1_pca32_lsq_unseen": 0.7102803738317757,
+   "P1_pca32_lsq_all": 0.8861111111111111,
+   "P1_pca32_lsq_scale": 1.0902956553153385,
+   "P1_pca32_normratio_unseen": 0.7102803738317757,
+   "P1_pca32_normratio_all": 0.8861111111111111,
+   "P1_pca32_normratio_scale": 1.1686962352741965,
+   "P1_published_unseen": 0.7102803738317757,
+   "P1_published_all": 0.8861111111111111,
+   "P1_published_scale": 1.1721244083127498,
+   "P1_random_orthogonal_unseen": 0.09345794392523364,
+   "P1_random_orthogonal_all": 0.15,
+   "P1_random_orthogonal_scale": 1.1721244083127498,
+   "P1_shuffled_anchors_unseen": 0.29906542056074764,
+   "P1_shuffled_anchors_all": 0.09166666666666666,
+   "P1_shuffled_anchors_scale": 1.1721244083127498,
+   "P1_selfswap_published_all": 0.9527777777777777,
+   "H5_head_transplant_unseen": 0.6915887850467289,
+   "H5_head_transplant_all": 0.8805555555555555,
+   "H5_head_transplant_known": 0.9604743083003953,
+   "H5_head_random_transplant_unseen": 0.11214953271028037,
+   "H5_head_random_transplant_all": 0.15833333333333333,
+   "H5_head_random_transplant_known": 0.17786561264822134,
+   "H5_head_self_unseen": 0.0,
+   "H5_head_self_all": 0.6805555555555556,
+   "H5_head_self_known": 0.9683794466403162,
+   "H5_head_donor_direct_unseen": 0.8504672897196262,
+   "H5_head_donor_direct_all": 0.9305555555555556,
+   "H5_head_donor_direct_known": 0.9644268774703557,
+   "H5_full_transplant_unseen": 0.719626168224299,
+   "H5_full_transplant_all": 0.8888888888888888,
+   "H5_full_transplant_known": 0.9604743083003953,
+   "H5_full_random_transplant_unseen": 0.06542056074766354,
+   "H5_full_random_transplant_all": 0.14166666666666666,
+   "H5_full_random_transplant_known": 0.17391304347826086,
+   "H5_full_self_unseen": 0.0,
+   "H5_full_self_all": 0.6833333333333333,
+   "H5_full_self_known": 0.9723320158102767,
+   "H5_full_donor_direct_unseen": 0.9158878504672897,
+   "H5_full_donor_direct_all": 0.95,
+   "H5_full_donor_direct_known": 0.9644268774703557
+  }
+ }
+}

@@ -1,0 +1,137 @@
+{
+ "schema": "promethean-pipeline-v1",
+ "experiments": [
+  {
+   "name": "stage0_evidence",
+   "script": "scripts/stage0_evidence.py",
+   "seeds": 1,
+   "stage": 0,
+   "args": {},
+   "max_seconds": 300
+  },
+  {
+   "name": "mvp_nodepert",
+   "script": "experiments/reference/mvp_digits.py",
+   "stage": 1,
+   "seeds": 5,
+   "args": {},
+   "max_seconds": 900
+  },
+  {
+   "name": "mvp_dust",
+   "script": "experiments/reference/mvp_digits.py",
+   "stage": 1,
+   "seeds": 5,
+   "args": {
+    "--optimizer": "dust"
+   },
+   "max_seconds": 900
+  },
+  {
+   "name": "platos_key_h5",
+   "script": "experiments/transplantation/h5_platos_key.py",
+   "stage": 1,
+   "seeds": 5,
+   "max_seconds": 900
+  },
+  {
+   "name": "platospace_bank",
+   "script": "experiments/alignment/platospace_bank.py",
+   "stage": 2,
+   "seeds": 8,
+   "max_seconds": 900
+  },
+  {
+   "name": "sonapse_reservoir",
+   "script": "experiments/transplantation/sonapse_reservoir.py",
+   "stage": 2,
+   "seeds": 5,
+   "args": {},
+   "max_seconds": 1800
+  },
+  {
+   "name": "h1_infogap",
+   "script": "experiments/alignment/h1_infogap.py",
+   "stage": 3,
+   "seeds": 5,
+   "max_seconds": 900
+  },
+  {
+   "name": "graft_bridges",
+   "script": "experiments/alignment/graft_bridges.py",
+   "stage": 3,
+   "seeds": 5,
+   "max_seconds": 1800
+  },
+  {
+   "name": "abj_table",
+   "script": "experiments/ablations/abj_table.py",
+   "stage": 4,
+   "seeds": 5,
+   "max_seconds": 3600
+  },
+  {
+   "name": "h2_nondiff",
+   "script": "experiments/dust/h2_nondiff.py",
+   "stage": 5,
+   "seeds": 5,
+   "max_seconds": 3600
+  },
+  {
+   "name": "recursion_dynamics",
+   "script": "experiments/dust/recursion_dynamics.py",
+   "stage": 5,
+   "seeds": 5,
+   "max_seconds": 3600
+  },
+  {
+   "name": "h3_h10_structural",
+   "script": "experiments/ablations/h3_h10_structural.py",
+   "stage": 6,
+   "seeds": 5,
+   "max_seconds": 1800
+  },
+  {
+   "name": "h4_paired",
+   "script": "experiments/compression/h4_paired_pruning.py",
+   "stage": 6,
+   "seeds": 5,
+   "max_seconds": 900
+  },
+  {
+   "name": "h7_continual",
+   "script": "experiments/continual/h7_continual.py",
+   "stage": 7,
+   "seeds": 5,
+   "max_seconds": 3600
+  },
+  {
+   "name": "h6_crossmodal",
+   "script": "experiments/multimodal/h6_crossmodal.py",
+   "stage": 8,
+   "seeds": 5,
+   "max_seconds": 1800
+  },
+  {
+   "name": "h9_multiteacher",
+   "script": "experiments/compression/h9_multiteacher.py",
+   "stage": 8,
+   "seeds": 8,
+   "max_seconds": 3600
+  },
+  {
+   "name": "h8_imagination",
+   "script": "experiments/continual/h8_imagination.py",
+   "stage": 10,
+   "seeds": 5,
+   "max_seconds": 1800
+  },
+  {
+   "name": "estimator_protocols",
+   "script": "experiments/dust/estimator_protocols.py",
+   "stage": 10,
+   "seeds": 5,
+   "max_seconds": 3600
+  }
+ ]
+}

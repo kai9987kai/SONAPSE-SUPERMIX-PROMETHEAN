@@ -1,0 +1,259 @@
+{
+ "manifest": {
+  "experiment_id": "promfull_h6_crossmodal_06c68c296e52",
+  "project_id": "PROMETHEAN-full",
+  "programme": "shared",
+  "repository_url": "local:PROMETHEAN-Antigravity-Prompt",
+  "protocol": "h6_image_symbolic_text",
+  "architecture_identity": "promethean_full_numpy",
+  "dataset_identity": "sklearn.load_digits",
+  "training_config": {
+   "seeds": 5
+  },
+  "random_seed": null,
+  "runtime_tier": "pilot",
+  "hardware_info": {
+   "platform": "Windows-11-10.0.28120-SP0",
+   "python": "3.12.10"
+  },
+  "dependency_versions": {
+   "numpy": "2.4.3"
+  },
+  "status": "completed",
+  "evaluation_metrics": {
+   "text_test_acc": 0.976,
+   "vision_alone_all": 0.6822222222222221,
+   "vision_alone_unseen": 0.0,
+   "xmodal_procrustes_unseen": 0.0,
+   "xmodal_procrustes_seen": 0.9312252964426879,
+   "xmodal_random_orthogonal_unseen": 0.0,
+   "xmodal_random_orthogonal_seen": 0.09802371541501975,
+   "xmodal_shuffled_pairs_unseen": 0.005607476635514018,
+   "xmodal_shuffled_pairs_seen": 0.10276679841897234,
+   "xmodal_lstsq_unseen": 0.0018691588785046728,
+   "xmodal_lstsq_seen": 0.9399209486166008,
+   "consolidated_transplant_unseen": 0.0,
+   "consolidated_transplant_all": 0.6577777777777778,
+   "consolidated_self_unseen": 0.0,
+   "consolidated_self_all": 0.6822222222222221,
+   "DIFF_xmodal_procrustes_minus_random_orthogonal_unseen": 0.0,
+   "DIFF_xmodal_procrustes_minus_shuffled_pairs_unseen": -0.005607476635514018,
+   "DIFF_xmodal_procrustes_minus_lstsq_unseen": -0.0018691588785046728,
+   "DIFF_consolidated_transplant_minus_self_unseen": 0.0
+  },
+  "statistical_results": {
+   "text_test_acc": {
+    "mean": 0.976,
+    "std": 0.011180339887498959,
+    "ci95_halfwidth": 0.009800000000000008,
+    "n": 5
+   },
+   "vision_alone_all": {
+    "mean": 0.6822222222222221,
+    "std": 0.0024845199749997573,
+    "ci95_halfwidth": 0.0021777777777777694,
+    "n": 5
+   },
+   "vision_alone_unseen": {
+    "mean": 0.0,
+    "std": 0.0,
+    "ci95_halfwidth": 0.0,
+    "n": 5
+   },
+   "xmodal_procrustes_unseen": {
+    "mean": 0.0,
+    "std": 0.0,
+    "ci95_halfwidth": 0.0,
+    "n": 5
+   },
+   "xmodal_procrustes_seen": {
+    "mean": 0.9312252964426879,
+    "std": 0.019282705008143046,
+    "ci95_halfwidth": 0.016902036161807125,
+    "n": 5
+   },
+   "xmodal_random_orthogonal_unseen": {
+    "mean": 0.0,
+    "std": 0.0,
+    "ci95_halfwidth": 0.0,
+    "n": 5
+   },
+   "xmodal_random_orthogonal_seen": {
+    "mean": 0.09802371541501975,
+    "std": 0.056550754044203684,
+    "ci95_halfwidth": 0.049568921446910545,
+    "n": 5
+   },
+   "xmodal_shuffled_pairs_unseen": {
+    "mean": 0.005607476635514018,
+    "std": 0.005118902406590337,
+    "ci95_halfwidth": 0.0044869157905187175,
+    "n": 5
+   },
+   "xmodal_shuffled_pairs_seen": {
+    "mean": 0.10276679841897234,
+    "std": 0.08417209264445398,
+    "ci95_halfwidth": 0.07378009221687237,
+    "n": 5
+   },
+   "xmodal_lstsq_unseen": {
+    "mean": 0.0018691588785046728,
+    "std": 0.004179566313083719,
+    "ci95_halfwidth": 0.003663551401869158,
+    "n": 5
+   },
+   "xmodal_lstsq_seen": {
+    "mean": 0.9399209486166008,
+    "std": 0.017543352585906863,
+    "ci95_halfwidth": 0.01537742654265111,
+    "n": 5
+   },
+   "consolidated_transplant_unseen": {
+    "mean": 0.0,
+    "std": 0.0,
+    "ci95_halfwidth": 0.0,
+    "n": 5
+   },
+   "consolidated_transplant_all": {
+    "mean": 0.6577777777777778,
+    "std": 0.014218315435633025,
+    "ci95_halfwidth": 0.012462902977127112,
+    "n": 5
+   },
+   "consolidated_self_unseen": {
+    "mean": 0.0,
+    "std": 0.0,
+    "ci95_halfwidth": 0.0,
+    "n": 5
+   },
+   "consolidated_self_all": {
+    "mean": 0.6822222222222221,
+    "std": 0.0024845199749997573,
+    "ci95_halfwidth": 0.0021777777777777694,
+    "n": 5
+   },
+   "DIFF_xmodal_procrustes_minus_random_orthogonal_unseen": {
+    "mean": 0.0,
+    "std": 0.0,
+    "ci95_halfwidth": 0.0,
+    "n": 5,
+    "n_positive": 0
+   },
+   "DIFF_xmodal_procrustes_minus_shuffled_pairs_unseen": {
+    "mean": -0.005607476635514018,
+    "std": 0.005118902406590337,
+    "ci95_halfwidth": 0.0044869157905187175,
+    "n": 5,
+    "n_positive": 0
+   },
+   "DIFF_xmodal_procrustes_minus_lstsq_unseen": {
+    "mean": -0.0018691588785046728,
+    "std": 0.004179566313083719,
+    "ci95_halfwidth": 0.003663551401869158,
+    "n": 5,
+    "n_positive": 0
+   },
+   "DIFF_consolidated_transplant_minus_self_unseen": {
+    "mean": 0.0,
+    "std": 0.0,
+    "ci95_halfwidth": 0.0,
+    "n": 5,
+    "n_positive": 0
+   }
+  },
+  "wall_clock_seconds": 23.59660291671753,
+  "known_limitations": [
+   "Synthetic symbolic-text modality generated in code",
+   "Anchor pairs use class identity of 0-6 images (paired data)",
+   "Teachers backprop-pretrained; consolidation forward-only"
+  ],
+  "evidence_quality": "reproducible_experiment"
+ },
+ "per_seed": {
+  "0": {
+   "text_test_acc": 0.957,
+   "vision_alone_all": 0.6861111111111111,
+   "vision_alone_unseen": 0.0,
+   "xmodal_procrustes_unseen": 0.0,
+   "xmodal_procrustes_seen": 0.9604743083003953,
+   "xmodal_random_orthogonal_unseen": 0.0,
+   "xmodal_random_orthogonal_seen": 0.15019762845849802,
+   "xmodal_shuffled_pairs_unseen": 0.009345794392523364,
+   "xmodal_shuffled_pairs_seen": 0.043478260869565216,
+   "xmodal_lstsq_unseen": 0.0,
+   "xmodal_lstsq_seen": 0.9446640316205533,
+   "consolidated_transplant_unseen": 0.0,
+   "consolidated_transplant_all": 0.6805555555555556,
+   "consolidated_self_unseen": 0.0,
+   "consolidated_self_all": 0.6861111111111111
+  },
+  "1": {
+   "text_test_acc": 0.985,
+   "vision_alone_all": 0.6805555555555556,
+   "vision_alone_unseen": 0.0,
+   "xmodal_procrustes_unseen": 0.0,
+   "xmodal_procrustes_seen": 0.9288537549407114,
+   "xmodal_random_orthogonal_unseen": 0.0,
+   "xmodal_random_orthogonal_seen": 0.1422924901185771,
+   "xmodal_shuffled_pairs_unseen": 0.0,
+   "xmodal_shuffled_pairs_seen": 0.10276679841897234,
+   "xmodal_lstsq_unseen": 0.0,
+   "xmodal_lstsq_seen": 0.9525691699604744,
+   "consolidated_transplant_unseen": 0.0,
+   "consolidated_transplant_all": 0.6583333333333333,
+   "consolidated_self_unseen": 0.0,
+   "consolidated_self_all": 0.6805555555555556
+  },
+  "2": {
+   "text_test_acc": 0.979,
+   "vision_alone_all": 0.6833333333333333,
+   "vision_alone_unseen": 0.0,
+   "xmodal_procrustes_unseen": 0.0,
+   "xmodal_procrustes_seen": 0.9367588932806324,
+   "xmodal_random_orthogonal_unseen": 0.0,
+   "xmodal_random_orthogonal_seen": 0.011857707509881422,
+   "xmodal_shuffled_pairs_unseen": 0.0,
+   "xmodal_shuffled_pairs_seen": 0.015810276679841896,
+   "xmodal_lstsq_unseen": 0.009345794392523364,
+   "xmodal_lstsq_seen": 0.9130434782608695,
+   "consolidated_transplant_unseen": 0.0,
+   "consolidated_transplant_all": 0.6527777777777778,
+   "consolidated_self_unseen": 0.0,
+   "consolidated_self_all": 0.6833333333333333
+  },
+  "3": {
+   "text_test_acc": 0.976,
+   "vision_alone_all": 0.6805555555555556,
+   "vision_alone_unseen": 0.0,
+   "xmodal_procrustes_unseen": 0.0,
+   "xmodal_procrustes_seen": 0.9090909090909091,
+   "xmodal_random_orthogonal_unseen": 0.0,
+   "xmodal_random_orthogonal_seen": 0.11067193675889328,
+   "xmodal_shuffled_pairs_unseen": 0.009345794392523364,
+   "xmodal_shuffled_pairs_seen": 0.233201581027668,
+   "xmodal_lstsq_unseen": 0.0,
+   "xmodal_lstsq_seen": 0.9565217391304348,
+   "consolidated_transplant_unseen": 0.0,
+   "consolidated_transplant_all": 0.6416666666666667,
+   "consolidated_self_unseen": 0.0,
+   "consolidated_self_all": 0.6805555555555556
+  },
+  "4": {
+   "text_test_acc": 0.983,
+   "vision_alone_all": 0.6805555555555556,
+   "vision_alone_unseen": 0.0,
+   "xmodal_procrustes_unseen": 0.0,
+   "xmodal_procrustes_seen": 0.9209486166007905,
+   "xmodal_random_orthogonal_unseen": 0.0,
+   "xmodal_random_orthogonal_seen": 0.07509881422924901,
+   "xmodal_shuffled_pairs_unseen": 0.009345794392523364,
+   "xmodal_shuffled_pairs_seen": 0.11857707509881422,
+   "xmodal_lstsq_unseen": 0.0,
+   "xmodal_lstsq_seen": 0.932806324110672,
+   "consolidated_transplant_unseen": 0.0,
+   "consolidated_transplant_all": 0.6555555555555556,
+   "consolidated_self_unseen": 0.0,
+   "consolidated_self_all": 0.6805555555555556
+  }
+ }
+}

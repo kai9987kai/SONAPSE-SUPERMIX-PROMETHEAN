@@ -1,0 +1,314 @@
+{
+ "manifest": {
+  "experiment_id": "promfull_h3_h10_structural_092abb5eb000",
+  "project_id": "PROMETHEAN-full",
+  "programme": "shared",
+  "repository_url": "local:PROMETHEAN-Antigravity-Prompt",
+  "protocol": "h3_h10_structural",
+  "architecture_identity": "promethean_full_numpy",
+  "dataset_identity": "sklearn.load_digits",
+  "training_config": {
+   "seeds": 5
+  },
+  "random_seed": null,
+  "runtime_tier": "pilot",
+  "hardware_info": {
+   "platform": "Windows-11-10.0.28120-SP0",
+   "python": "3.12.10"
+  },
+  "dependency_versions": {
+   "numpy": "2.4.3"
+  },
+  "status": "completed",
+  "evaluation_metrics": {
+   "H3_before_growth": 0.9422222222222223,
+   "H3_random_at_birth": 0.9422222222222223,
+   "H3_random": 0.9544444444444444,
+   "H3_net2net_at_birth": 0.9427777777777779,
+   "H3_net2net": 0.9572222222222223,
+   "H3_donor_aligned_at_birth": 0.9416666666666667,
+   "H3_donor_aligned": 0.9555555555555555,
+   "H3_donor_random_units_at_birth": 0.9416666666666667,
+   "H3_donor_random_units": 0.9388888888888888,
+   "H3_no_growth": 0.9516666666666665,
+   "H3_wide_from_start": 0.9583333333333334,
+   "H10_intact": 0.9555555555555555,
+   "H10_damaged": 0.4933333333333333,
+   "H10_dust_finetune": 0.946111111111111,
+   "H10_dust_regrow_random": 0.9427777777777777,
+   "H10_dust_regrow_donor": 0.9505555555555555,
+   "H10_eligibility_only": 0.4772222222222222,
+   "DIFF_H3_donor_aligned_minus_random": 0.0011111111111111293,
+   "DIFF_H3_donor_aligned_minus_net2net": -0.0016666666666666162,
+   "DIFF_H3_donor_aligned_minus_donor_random_units": 0.01666666666666672,
+   "DIFF_H3_donor_aligned_minus_no_growth": 0.0038888888888889196,
+   "DIFF_H10_dust_regrow_donor_minus_dust_finetune": 0.004444444444444473,
+   "DIFF_H10_dust_regrow_donor_minus_dust_regrow_random": 0.007777777777777817,
+   "DIFF_H10_dust_regrow_donor_minus_eligibility_only": 0.4733333333333333,
+   "DIFF_H10_dust_finetune_minus_damaged": 0.45277777777777767
+  },
+  "statistical_results": {
+   "H3_before_growth": {
+    "mean": 0.9422222222222223,
+    "std": 0.01135156485650141,
+    "ci95_halfwidth": 0.00995008530269284,
+    "n": 5
+   },
+   "H3_random_at_birth": {
+    "mean": 0.9422222222222223,
+    "std": 0.01135156485650141,
+    "ci95_halfwidth": 0.00995008530269284,
+    "n": 5
+   },
+   "H3_random": {
+    "mean": 0.9544444444444444,
+    "std": 0.005046083923495851,
+    "ci95_halfwidth": 0.0044230875758573835,
+    "n": 5
+   },
+   "H3_net2net_at_birth": {
+    "mean": 0.9427777777777779,
+    "std": 0.01171945728318276,
+    "ci95_halfwidth": 0.010272557232683846,
+    "n": 5
+   },
+   "H3_net2net": {
+    "mean": 0.9572222222222223,
+    "std": 0.0063949246851230015,
+    "ci95_halfwidth": 0.005605398632315175,
+    "n": 5
+   },
+   "H3_donor_aligned_at_birth": {
+    "mean": 0.9416666666666667,
+    "std": 0.011620278146306597,
+    "ci95_halfwidth": 0.010185622886217943,
+    "n": 5
+   },
+   "H3_donor_aligned": {
+    "mean": 0.9555555555555555,
+    "std": 0.005196746370519389,
+    "ci95_halfwidth": 0.004555149033352211,
+    "n": 5
+   },
+   "H3_donor_random_units_at_birth": {
+    "mean": 0.9416666666666667,
+    "std": 0.011620278146306597,
+    "ci95_halfwidth": 0.010185622886217943,
+    "n": 5
+   },
+   "H3_donor_random_units": {
+    "mean": 0.9388888888888888,
+    "std": 0.026498311150470667,
+    "ci95_halfwidth": 0.023226793808386083,
+    "n": 5
+   },
+   "H3_no_growth": {
+    "mean": 0.9516666666666665,
+    "std": 0.010686324478706313,
+    "ci95_halfwidth": 0.009366976401890869,
+    "n": 5
+   },
+   "H3_wide_from_start": {
+    "mean": 0.9583333333333334,
+    "std": 0.002777777777777768,
+    "ci95_halfwidth": 0.0024348295754997623,
+    "n": 5
+   },
+   "H10_intact": {
+    "mean": 0.9555555555555555,
+    "std": 0.006514466333088133,
+    "ci95_halfwidth": 0.005710181506704189,
+    "n": 5
+   },
+   "H10_damaged": {
+    "mean": 0.4933333333333333,
+    "std": 0.10472259062711503,
+    "ci95_halfwidth": 0.09179339791746771,
+    "n": 5
+   },
+   "H10_dust_finetune": {
+    "mean": 0.946111111111111,
+    "std": 0.0031671539586087057,
+    "ci95_halfwidth": 0.0027761328462893955,
+    "n": 5
+   },
+   "H10_dust_regrow_random": {
+    "mean": 0.9427777777777777,
+    "std": 0.013833221775543032,
+    "ci95_halfwidth": 0.012125353501274265,
+    "n": 5
+   },
+   "H10_dust_regrow_donor": {
+    "mean": 0.9505555555555555,
+    "std": 0.009086348463220094,
+    "ci95_halfwidth": 0.007964535589756263,
+    "n": 5
+   },
+   "H10_eligibility_only": {
+    "mean": 0.4772222222222222,
+    "std": 0.11323320740515683,
+    "ci95_halfwidth": 0.09925328243475919,
+    "n": 5
+   },
+   "DIFF_H3_donor_aligned_minus_random": {
+    "mean": 0.0011111111111111293,
+    "std": 0.004212708580028672,
+    "ci95_halfwidth": 0.0036926018797015627,
+    "n": 5,
+    "n_positive": 1
+   },
+   "DIFF_H3_donor_aligned_minus_net2net": {
+    "mean": -0.0016666666666666162,
+    "std": 0.00750514227005908,
+    "ci95_halfwidth": 0.006578547252290402,
+    "n": 5,
+    "n_positive": 2
+   },
+   "DIFF_H3_donor_aligned_minus_donor_random_units": {
+    "mean": 0.01666666666666672,
+    "std": 0.028598972613852743,
+    "ci95_halfwidth": 0.02506810476568199,
+    "n": 5,
+    "n_positive": 4
+   },
+   "DIFF_H3_donor_aligned_minus_no_growth": {
+    "mean": 0.0038888888888889196,
+    "std": 0.009337631285539785,
+    "ci95_halfwidth": 0.008184794694891917,
+    "n": 5,
+    "n_positive": 3
+   },
+   "DIFF_H10_dust_regrow_donor_minus_dust_finetune": {
+    "mean": 0.004444444444444473,
+    "std": 0.008695819912499212,
+    "ci95_halfwidth": 0.007622222222222247,
+    "n": 5,
+    "n_positive": 2
+   },
+   "DIFF_H10_dust_regrow_donor_minus_dust_regrow_random": {
+    "mean": 0.007777777777777817,
+    "std": 0.009086348463220085,
+    "ci95_halfwidth": 0.007964535589756256,
+    "n": 5,
+    "n_positive": 4
+   },
+   "DIFF_H10_dust_regrow_donor_minus_eligibility_only": {
+    "mean": 0.4733333333333333,
+    "std": 0.1142372720305753,
+    "ci95_halfwidth": 0.1001333838832047,
+    "n": 5,
+    "n_positive": 5
+   },
+   "DIFF_H10_dust_finetune_minus_damaged": {
+    "mean": 0.45277777777777767,
+    "std": 0.10264631231612155,
+    "ci95_halfwidth": 0.08997345973558049,
+    "n": 5,
+    "n_positive": 5
+   }
+  },
+  "wall_clock_seconds": 46.156086921691895,
+  "known_limitations": [
+   "Toy digits MLPs; all student updates forward-only (Dust port)",
+   "Donor backprop-pretrained"
+  ],
+  "evidence_quality": "reproducible_experiment"
+ },
+ "per_seed": {
+  "0": {
+   "H3_before_growth": 0.925,
+   "H3_random_at_birth": 0.925,
+   "H3_random": 0.9555555555555556,
+   "H3_net2net_at_birth": 0.925,
+   "H3_net2net": 0.9527777777777777,
+   "H3_donor_aligned_at_birth": 0.925,
+   "H3_donor_aligned": 0.9555555555555556,
+   "H3_donor_random_units_at_birth": 0.925,
+   "H3_donor_random_units": 0.9527777777777777,
+   "H3_no_growth": 0.9583333333333334,
+   "H3_wide_from_start": 0.9583333333333334,
+   "H10_intact": 0.9583333333333334,
+   "H10_damaged": 0.4111111111111111,
+   "H10_dust_finetune": 0.9472222222222222,
+   "H10_dust_regrow_random": 0.9527777777777777,
+   "H10_dust_regrow_donor": 0.9611111111111111,
+   "H10_eligibility_only": 0.37777777777777777
+  },
+  "1": {
+   "H3_before_growth": 0.9555555555555556,
+   "H3_random_at_birth": 0.9555555555555556,
+   "H3_random": 0.9527777777777777,
+   "H3_net2net_at_birth": 0.9555555555555556,
+   "H3_net2net": 0.9527777777777777,
+   "H3_donor_aligned_at_birth": 0.9555555555555556,
+   "H3_donor_aligned": 0.9611111111111111,
+   "H3_donor_random_units_at_birth": 0.9555555555555556,
+   "H3_donor_random_units": 0.9472222222222222,
+   "H3_no_growth": 0.9472222222222222,
+   "H3_wide_from_start": 0.9611111111111111,
+   "H10_intact": 0.9611111111111111,
+   "H10_damaged": 0.5194444444444445,
+   "H10_dust_finetune": 0.9444444444444444,
+   "H10_dust_regrow_random": 0.9472222222222222,
+   "H10_dust_regrow_donor": 0.9583333333333334,
+   "H10_eligibility_only": 0.5277777777777778
+  },
+  "2": {
+   "H3_before_growth": 0.9388888888888889,
+   "H3_random_at_birth": 0.9388888888888889,
+   "H3_random": 0.9472222222222222,
+   "H3_net2net_at_birth": 0.9388888888888889,
+   "H3_net2net": 0.9527777777777777,
+   "H3_donor_aligned_at_birth": 0.9361111111111111,
+   "H3_donor_aligned": 0.9472222222222222,
+   "H3_donor_random_units_at_birth": 0.9361111111111111,
+   "H3_donor_random_units": 0.95,
+   "H3_no_growth": 0.9361111111111111,
+   "H3_wide_from_start": 0.9555555555555556,
+   "H10_intact": 0.9611111111111111,
+   "H10_damaged": 0.46944444444444444,
+   "H10_dust_finetune": 0.9472222222222222,
+   "H10_dust_regrow_random": 0.9416666666666667,
+   "H10_dust_regrow_donor": 0.9472222222222222,
+   "H10_eligibility_only": 0.41388888888888886
+  },
+  "3": {
+   "H3_before_growth": 0.9444444444444444,
+   "H3_random_at_birth": 0.9444444444444444,
+   "H3_random": 0.9611111111111111,
+   "H3_net2net_at_birth": 0.9444444444444444,
+   "H3_net2net": 0.9611111111111111,
+   "H3_donor_aligned_at_birth": 0.9444444444444444,
+   "H3_donor_aligned": 0.9583333333333334,
+   "H3_donor_random_units_at_birth": 0.9444444444444444,
+   "H3_donor_random_units": 0.8916666666666667,
+   "H3_no_growth": 0.9527777777777777,
+   "H3_wide_from_start": 0.9611111111111111,
+   "H10_intact": 0.9472222222222222,
+   "H10_damaged": 0.40555555555555556,
+   "H10_dust_finetune": 0.9416666666666667,
+   "H10_dust_regrow_random": 0.9194444444444444,
+   "H10_dust_regrow_donor": 0.9388888888888889,
+   "H10_eligibility_only": 0.41388888888888886
+  },
+  "4": {
+   "H3_before_growth": 0.9472222222222222,
+   "H3_random_at_birth": 0.9472222222222222,
+   "H3_random": 0.9555555555555556,
+   "H3_net2net_at_birth": 0.95,
+   "H3_net2net": 0.9666666666666667,
+   "H3_donor_aligned_at_birth": 0.9472222222222222,
+   "H3_donor_aligned": 0.9555555555555556,
+   "H3_donor_random_units_at_birth": 0.9472222222222222,
+   "H3_donor_random_units": 0.9527777777777777,
+   "H3_no_growth": 0.9638888888888889,
+   "H3_wide_from_start": 0.9555555555555556,
+   "H10_intact": 0.95,
+   "H10_damaged": 0.6611111111111111,
+   "H10_dust_finetune": 0.95,
+   "H10_dust_regrow_random": 0.9527777777777777,
+   "H10_dust_regrow_donor": 0.9472222222222222,
+   "H10_eligibility_only": 0.6527777777777778
+  }
+ }
+}

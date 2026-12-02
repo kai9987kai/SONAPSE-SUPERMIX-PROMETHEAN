@@ -1,0 +1,63 @@
+{
+ "name": "promethean_live_nodepert_20261202-230524",
+ "parent": "checkpoints/promethean_seed_nano_dust_s4.npz",
+ "optimiser": "nodepert",
+ "strict_forward_only_this_session": true,
+ "steps_this_session": 63665,
+ "samples": 4074560,
+ "forward_evals": 2100945,
+ "backward_evals": 0,
+ "arch": [
+  64,
+  11,
+  10
+ ],
+ "val_acc": 0.9652777777777778,
+ "test_acc_float": 0.9583333333333334,
+ "test_acc_int8": 0.9638888888888889,
+ "float_sha256": "cb6a940556c006eaa3f39b66c61543f238c83255aadc153979416691d2cb0571",
+ "int8_bytes": 2295,
+ "int8_sha256": "3e826d473f4e42d9057143e2d1c70a4253214880414bdc488dcc2ec62c052f7b",
+ "events": [
+  {
+   "t": "23:01:19",
+   "kind": "loaded",
+   "msg": "checkpoints/promethean_seed_nano_dust_s4.npz  arch=[64, 10, 10]"
+  },
+  {
+   "t": "23:01:26",
+   "kind": "start",
+   "msg": "training with dust"
+  },
+  {
+   "t": "23:05:06",
+   "kind": "grow",
+   "msg": "hidden 10 -> 14 (function-preserving init)"
+  },
+  {
+   "t": "23:05:07",
+   "kind": "pause",
+   "msg": "paused at step 62442"
+  },
+  {
+   "t": "23:05:18",
+   "kind": "config",
+   "msg": "optimiser=nodepert lr=0.05 batch=64"
+  },
+  {
+   "t": "23:05:18",
+   "kind": "start",
+   "msg": "training with nodepert"
+  },
+  {
+   "t": "23:05:21",
+   "kind": "prune",
+   "msg": "representation 20%: hidden 14 -> 11 (scored on validation)"
+  },
+  {
+   "t": "23:05:24",
+   "kind": "pause",
+   "msg": "paused at step 63665"
+  }
+ ]
+}

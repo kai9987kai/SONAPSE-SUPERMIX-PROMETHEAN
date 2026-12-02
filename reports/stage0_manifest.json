@@ -1,0 +1,179 @@
+{
+ "hardware": {
+  "platform": "Windows-11-10.0.28120-SP0",
+  "python": "3.12.10",
+  "cpu_count": 8,
+  "numpy": "2.4.3",
+  "torch": "2.11.0+cpu",
+  "cuda": false
+ },
+ "central_bank_checkpoints": [
+  {
+   "repository": "github.com/kai9987kai/Supermix-Tether",
+   "commit": "5edc921",
+   "licence": "MIT",
+   "file": "seed-101-iit.pt",
+   "sha256": "8ad6c187d62b9d2a9ea4690695070df73d2de622bb340b4a22c8895afc05289c",
+   "seed": 101,
+   "hidden_sizes": [
+    32,
+    48,
+    64
+   ],
+   "activations": [
+    "relu",
+    "tanh",
+    "gelu"
+   ],
+   "split_seed": 1729,
+   "dataset_sha256": "8b3b6ae90863430bdef06a3f7d1ec2f6a905a53d3375655b18cf63780ad98772"
+  },
+  {
+   "repository": "github.com/kai9987kai/Supermix-Tether",
+   "commit": "5edc921",
+   "licence": "MIT",
+   "file": "seed-102-iit.pt",
+   "sha256": "6e8d42d21fcf848449aff3c95f66d440a87793dc9b6bce3e1586f619b93cd803",
+   "seed": 102,
+   "hidden_sizes": [
+    32,
+    48,
+    64
+   ],
+   "activations": [
+    "relu",
+    "tanh",
+    "gelu"
+   ],
+   "split_seed": 1729,
+   "dataset_sha256": "8b3b6ae90863430bdef06a3f7d1ec2f6a905a53d3375655b18cf63780ad98772"
+  },
+  {
+   "repository": "github.com/kai9987kai/Supermix-Tether",
+   "commit": "5edc921",
+   "licence": "MIT",
+   "file": "seed-103-iit.pt",
+   "sha256": "9de8e37da5783419b61dfbc2eeef3ab0fc80837ea8e8a5be9f76c903f372e954",
+   "seed": 103,
+   "hidden_sizes": [
+    32,
+    48,
+    64
+   ],
+   "activations": [
+    "relu",
+    "tanh",
+    "gelu"
+   ],
+   "split_seed": 1729,
+   "dataset_sha256": "8b3b6ae90863430bdef06a3f7d1ec2f6a905a53d3375655b18cf63780ad98772"
+  },
+  {
+   "repository": "github.com/kai9987kai/Supermix-Tether",
+   "commit": "5edc921",
+   "licence": "MIT",
+   "file": "seed-104-iit.pt",
+   "sha256": "1a9fa376f0527de497d4c671cf1ca0d85ac94cea11285114b97188979a550ab5",
+   "seed": 104,
+   "hidden_sizes": [
+    32,
+    48,
+    64
+   ],
+   "activations": [
+    "relu",
+    "tanh",
+    "gelu"
+   ],
+   "split_seed": 1729,
+   "dataset_sha256": "8b3b6ae90863430bdef06a3f7d1ec2f6a905a53d3375655b18cf63780ad98772"
+  },
+  {
+   "repository": "github.com/kai9987kai/Supermix-Tether",
+   "commit": "5edc921",
+   "licence": "MIT",
+   "file": "seed-105-iit.pt",
+   "sha256": "3604ca432ce9703f05a1712bc8342e815198089b8f5a553b8bd92daa1b8d2cc2",
+   "seed": 105,
+   "hidden_sizes": [
+    32,
+    48,
+    64
+   ],
+   "activations": [
+    "relu",
+    "tanh",
+    "gelu"
+   ],
+   "split_seed": 1729,
+   "dataset_sha256": "8b3b6ae90863430bdef06a3f7d1ec2f6a905a53d3375655b18cf63780ad98772"
+  },
+  {
+   "repository": "github.com/kai9987kai/Supermix-Tether",
+   "commit": "5edc921",
+   "licence": "MIT",
+   "file": "seed-106-iit.pt",
+   "sha256": "72b1aaed45b998f1b2b5b58d56a95879dbebfb97af1c7a421986ca4f097e78b0",
+   "seed": 106,
+   "hidden_sizes": [
+    32,
+    48,
+    64
+   ],
+   "activations": [
+    "relu",
+    "tanh",
+    "gelu"
+   ],
+   "split_seed": 1729,
+   "dataset_sha256": "8b3b6ae90863430bdef06a3f7d1ec2f6a905a53d3375655b18cf63780ad98772"
+  },
+  {
+   "repository": "github.com/kai9987kai/Supermix-Tether",
+   "commit": "5edc921",
+   "licence": "MIT",
+   "file": "seed-107-iit.pt",
+   "sha256": "ddad73191afbe03bad358645b5452c0180156f1fbbcd6f191526a5377521d9ae",
+   "seed": 107,
+   "hidden_sizes": [
+    32,
+    48,
+    64
+   ],
+   "activations": [
+    "relu",
+    "tanh",
+    "gelu"
+   ],
+   "split_seed": 1729,
+   "dataset_sha256": "8b3b6ae90863430bdef06a3f7d1ec2f6a905a53d3375655b18cf63780ad98772"
+  },
+  {
+   "repository": "github.com/kai9987kai/Supermix-Tether",
+   "commit": "5edc921",
+   "licence": "MIT",
+   "file": "seed-108-iit.pt",
+   "sha256": "df8cec06c1b4b503c416042e247f83ef2f7e022deefeda5a4217c5cd0ac45e89",
+   "seed": 108,
+   "hidden_sizes": [
+    32,
+    48,
+    64
+   ],
+   "activations": [
+    "relu",
+    "tanh",
+    "gelu"
+   ],
+   "split_seed": 1729,
+   "dataset_sha256": "8b3b6ae90863430bdef06a3f7d1ec2f6a905a53d3375655b18cf63780ad98772"
+  }
+ ],
+ "promethean_split_sha256": {
+  "Xtr": "696d6e005e983e8840aac6000a169ab32d203956e9e8c9b85d9d0c283e1fa4c8",
+  "Xva": "2adeb0d1dd988612d826b2f20e3abf2ee75a63a7d2dc0fb6cedbfee93d216e89",
+  "Xte": "fcf7e202246368144cdfc980d1e2e2b736941f6fe6863cde283bf7fc3d2519ce",
+  "Xan": "d01b2ba38ae7883fe124acf288f65b95b60f5ca9275c7b3acabdd388a1941844"
+ },
+ "note": "digits test split (split seed 0) is frozen; duplicate-row leakage check passed"
+}

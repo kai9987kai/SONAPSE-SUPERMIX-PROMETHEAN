@@ -1,0 +1,17 @@
+evidence\abj_results.json {'status': 'registered', 'id': 'promfull_abj_table_4f86b0bc55dc', 'integrity': 'a56f992ddbb9435c'}
+evidence\estimator_protocols_results.json {'status': 'registered', 'id': 'promfull_estimator_protocols_c976f3beac40', 'integrity': '76b4bd2444107bdf'}
+evidence\graft_bridges_results.json {'status': 'registered', 'id': 'promfull_graft_bridges_7216f8a0f488', 'integrity': '840c27a4a1cc3d45'}
+evidence\h1_infogap_results.json {'status': 'registered', 'id': 'promfull_h1_infogap_70c225ea8b48', 'integrity': '96b85a173693218a'}
+evidence\h2_nondiff_results.json {'status': 'registered', 'id': 'promfull_h2_nondiff_154d7e5f8aa1', 'integrity': '53da139d6b952cfd'}
+evidence\h3_h10_results.json {'status': 'registered', 'id': 'promfull_h3_h10_structural_092abb5eb000', 'integrity': '8e5baa9dd45224c5'}
+evidence\h4_paired_results.json {'status': 'registered', 'id': 'promfull_h4_paired_ca4e73d7472f', 'integrity': '5d42896bc309e47d'}
+evidence\h5_platoskey_results.json {'status': 'registered', 'id': 'promfull_h5_platoskey_0197e685eb53', 'integrity': '56890ec5a0c9f058'}
+evidence\h6_crossmodal_results.json {'status': 'registered', 'id': 'promfull_h6_crossmodal_06c68c296e52', 'integrity': '3cac00878acc73b6'}
+evidence\h7_continual_results.json {'status': 'registered', 'id': 'promfull_h7_continual_1fb17946a01e', 'integrity': '94eec10e75d0ec9e'}
+evidence\h8_imagination_results.json {'status': 'registered', 'id': 'promfull_h8_imagination_bcceba1042ea', 'integrity': 'f84efa532dde1166'}
+evidence\h9_multiteacher_results.json {'status': 'registered', 'id': 'promfull_h9_multiteacher_363049a9447e', 'integrity': '19e07320c000dd0c'}
+evidence\mvp_full_dust_results.json {'status': 'registered', 'id': 'promfull_mvp_b8239785a440', 'integrity': 'a2a4339b8f4627a4'}
+evidence\mvp_full_results.json {'status': 'registered', 'id': 'promfull_mvp_478064f1e99e', 'integrity': '13866b85cc84d868'}
+evidence\platospace_bank_results.json {'status': 'registered', 'id': 'promfull_platospace_bank_d04b853083d1', 'integrity': 'bcaeed762b17dfe0'}
+evidence\recursion_dynamics_results.json {'status': 'registered', 'id': 'promfull_recursion_dynamics_3462025f19d8', 'integrity': 'eb92a2ae5157bf58'}
+evidence\sonapse_reservoir_results.json {'status': 'registered', 'id': 'promfull_sonapse_reservoir_fd2cf27a9fd4', 'integrity': '4e9cb3c4d4451ddb'}
